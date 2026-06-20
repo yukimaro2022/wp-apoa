@@ -1,0 +1,153 @@
+@use "sass:math";
+@use "sass:map";
+@use 'functions'as *;
+
+////////////////////
+// インナー幅設定
+////////////////////
+/// 
+// コンテンツのインナー幅（最も共通の幅が多い部分）
+$inner: 1300px;
+
+// 余白
+$padding-pc: 20px;
+$padding-sp: 15px;
+
+
+////////////////////
+//ブレイクポイントとメディアクエリー 
+////////////////////
+
+//ブレイクポイント
+$breakpoints: (sm: 375,
+  md: 767,
+  lg: 1200,
+  xl: 1440,
+);
+
+//メディアクエリー
+$mediaquerys: (sm: "screen and (max-width: #{map.get($breakpoints,'sm')}px)",
+  md: "screen and (max-width: #{map.get($breakpoints,'md')}px)",
+  lg: "screen and (max-width: #{map.get($breakpoints,'lg')}px)",
+  pc: "screen and (max-width: #{$inner})",
+  xl: "screen and (max-width: #{map.get($breakpoints,'xl')}px)",
+);
+
+////////////////////
+// フォント設定
+////////////////////
+
+//フォントを変数に入れる
+$base-font-family: "Hiragino Kaku Gothic Pro",
+"Hiragino Kaku Gothic ProN",
+"ヒラギノ角ゴ ProN",
+"ヒラギノ角ゴ Pro W3",
+"Yu Gothic Medium",
+"游ゴシック Medium",
+YuGothic,
+"游ゴシック体",
+Meiryo,
+"メイリオ",
+Osaka,
+"ＭＳ Ｐゴシック",
+"MS P Gothic",
+sans-serif;
+$second-font-family: 'Noto Serif JP',
+serif;
+
+
+// フォントウェイト
+$thin: 300;
+$regular: 400;
+$semibold: 500;
+$bold: 600;
+
+//サブセットを使う場合はここに記載
+// @font-face {
+//   font-family: "Zen Kaku Gothic New";@forward 'reset'; 
+//   font-style: normal;
+//   font-weight: 500;
+//   src: url("../fonts/medium.woff") format("woff");
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: "Zen Kaku Gothic New";
+//   font-style: normal;
+//   font-weight: 700;
+//   src: url("../fonts/bold.woff") format("woff");
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: "Zen Kaku Gothic New";
+//   font-style: normal;
+//   font-weight: 900;
+//   src: url("../fonts/black.woff") format("woff");
+//   font-display: swap;
+// }
+
+////////////////////
+// 色の指定
+////////////////////
+
+//色指定
+$black: #000;
+$text: #333;
+$white: #fff;
+$theme: #062856;
+$gray1: #DDE1E8;
+$gray2: #EBEBEB;
+$red: #C1272D;
+$orange:orange;
+$green: #00A651;
+
+////////////////////
+// line-heightとletter-spacing
+////////////////////
+
+$line-height-base:1.5;
+$line-height-heading:1.2;
+$letter-spacing-base:0.02em;
+$letter-spacing-heading:0.05em;
+
+
+////////////////////
+// 余白
+////////////////////
+
+$space-xs: rem(10);
+$space-sm: rem(20);
+$space-md: rem(30);
+$space-lg: rem(50);
+$space-xl: rem(100);
+
+
+////////////////////
+// ボーターの設定
+////////////////////
+
+$border-radius: rem(8);
+$border-width: 1px;
+$border-color: $gray1;
+
+
+
+////////////////////
+// box-shadowの指定
+////////////////////
+
+$box: 6px 6px 16px rgba($color: #000000, $alpha: 0.16);
+
+
+////////////////////
+// z-index
+////////////////////
+
+$layer: (modal: 100,
+  drawer: 50,
+  hamburger: 40,
+  spNav: 35,
+  toTop: 30,
+  header: 20,
+  default: 1);

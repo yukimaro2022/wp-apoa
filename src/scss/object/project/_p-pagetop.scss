@@ -1,0 +1,43 @@
+@use "foundation"as *;
+
+.p-pageTop {
+  position: fixed;
+  right: rem(30);
+  bottom: rem(30);
+  z-index: 50;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(50);
+  height: rem(50);
+  border-radius: 50%;
+  background-color: $red;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+
+  @include mq("md") {
+    right: rem(16);
+    bottom: rem(16);
+    width: rem(44);
+    height: rem(44);
+  }
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.p-pageTop__arrow {
+  color: $white;
+  font-size: rem(22);
+  font-weight: $bold;
+  line-height: 1;
+  display: block;
+}

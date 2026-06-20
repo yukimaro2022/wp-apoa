@@ -1,0 +1,24 @@
+@use "foundation"as *;
+
+.wp-block-image {
+  margin-bottom: rem(24);
+
+  img {
+    aspect-ratio: 712 / 467;
+    height: 100%;
+    object-fit: cover;
+
+    border-radius: rem(8);
+  }
+}
+
+.p-single__wrapper h2 {
+  background-color: #F2E4E4;
+  padding: rem(12) rem(24);
+  border-bottom: 4px solid $red;
+  margin-top: rem(56);
+
+  @include mq("md") {
+    padding: rem(12) rem(16);
+  }
+}

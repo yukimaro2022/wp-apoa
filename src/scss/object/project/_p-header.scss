@@ -1,0 +1,659 @@
+@use "foundation"as *;
+
+.p-header {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 rem(2) rem(4) rgba(0, 0, 0, 0.1);
+}
+
+.p-header__inner {
+  padding-inline: rem(180);
+  display: grid;
+  padding-top: rem(18);
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+@include mq(md) {
+  .p-header__inner {
+    padding: rem(7) rem(16);
+    grid-template-columns: auto 1fr;
+  }
+}
+
+// 左側：ロゴエリア
+.p-header__left {
+  display: flex;
+  flex-direction: column;
+  margin-right: rem(44);
+
+  @include mq("md") {
+    flex-direction: row-reverse;
+    align-items: end;
+    margin-right: rem(20);
+  }
+}
+
+.p-header__logoText {
+  font-size: 0.75rem;
+  color: #666;
+  line-height: 1.4;
+  text-align: center;
+
+  @include mq("md") {
+    text-align: center;
+    font-size: rem(10);
+  }
+}
+
+.p-header__logo {
+  display: block;
+  height: auto;
+  display: inline-block;
+  margin-top: rem(-10);
+
+  img {
+    height: auto;
+    max-height: auto;
+    width: rem(180);
+    object-fit: cover;
+
+    @include mq("md") {
+      width: rem(116);
+    }
+  }
+}
+
+// 中央：物件情報エリア
+.p-header__center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.p-header__textInfo01 {
+  font-size: 0.875rem;
+  color: #666;
+  line-height: 1.4;
+  font-size: rem(12);
+}
+
+.p-header__textInfo02 {
+  display: flex;
+  align-items: baseline;
+  gap: rem(8);
+  font-size: 0.875rem;
+  color: #666;
+  font-size: rem(12);
+  line-height: 1.4;
+
+  &--number {
+    font-size: rem(16);
+    font-weight: 700;
+    color: #C1272D;
+  }
+
+  &--text {
+    font-size: 0.75rem;
+  }
+}
+
+@include mq(md) {
+  .p-header__center {
+    display: none;
+  }
+}
+
+// 右側：電話と検索エリア
+.p-header__right {
+  display: flex;
+  align-items: center;
+  gap: rem(30);
+}
+
+.p-header__telArea {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: rem(16);
+  font-size: rem(24);
+  line-height: 1.2;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 0;
+    width: rem(25);
+    height: rem(25);
+    background-color: currentColor;
+    -webkit-mask-image: url(../img/icon/icon-email.svg);
+    mask-image: url(../img/icon/icon-email.svg);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+}
+
+.p-header__telLink {
+  display: flex;
+  align-items: center;
+  gap: rem(8);
+  text-decoration: none;
+
+  span {
+    font-size: rem(14);
+    font-weight: 700;
+    color: #000;
+  }
+}
+
+.p-header__telText {
+  font-size: rem(12);
+  color: #666;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.p-header__searchArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.p-header__searchBtn {
+  width: rem(40);
+  height: rem(40);
+  border-radius: 50%;
+  background: #C1272D;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+  position: relative;
+  padding-left: rem(32);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    width: rem(25);
+    height: rem(25);
+    background: url(../img/icon/icon6.svg) no-repeat center center / contain;
+  }
+
+  img {
+    width: rem(24);
+    height: rem(24);
+    filter: brightness(0) invert(1);
+  }
+
+  @media(any-hover: hover) {
+    &:hover {
+      background: #a01f24;
+      transform: scale(1.05);
+    }
+  }
+}
+
+.p-header__searchText {
+  font-size: rem(12);
+  color: #666;
+  font-weight: $bold;
+  line-height: 1.4;
+}
+
+@include mq(md) {
+  .p-header__right {
+    display: none;
+  }
+}
+
+// ナビゲーション（PC表示）
+.p-header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1 / -1;
+  border-top: rem(1) solid #eee;
+  padding-top: rem(12);
+  padding-bottom: rem(12);
+  background-color: $red;
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+}
+
+@include mq(md) {
+  .p-header__nav {
+    display: none;
+  }
+}
+
+.p-header__list {
+  display: flex;
+  align-items: center;
+  gap: rem(32);
+
+  li {
+    a {
+      font-weight: $bold;
+      color: $white;
+      font-size: 1rem;
+      padding: rem(8) rem(15);
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      @media(any-hover: hover) {
+        &:hover {
+          opacity: .7;
+        }
+      }
+    }
+  }
+}
+
+.p-header__bar {
+  @include mq("md") {
+    background-color: $red;
+    position: fixed;
+    display: flex;
+    top: rem(95);
+    width: 100%;
+    left: 0;
+    overflow: hidden;
+
+    @include mq("md") {
+      top: rem(49);
+    }
+  }
+
+  P {
+    color: $white;
+    letter-spacing: 0;
+    padding-block: rem(8);
+  }
+}
+
+// マーキーアニメーション
+.p-header__marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.p-header__marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  color: $white;
+  font-size: rem(12);
+  letter-spacing: 0;
+  padding-block: rem(8);
+  padding-right: rem(50);
+  animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ===============================================
+# ドロワーオーバーレイ
+=============================================== */
+.drawer__overlay {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+
+  &.js-show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@include mq(md) {
+  .drawer__overlay {
+    display: block;
+  }
+}
+
+/* ===============================================
+# ドロワーメニュー（モバイル）
+=============================================== */
+.drawer {
+  display: none;
+  position: fixed;
+  z-index: 101;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background: #fff;
+  box-shadow: rem(-2) 0 rem(8) rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  pointer-events: auto;
+
+  &.js-show {
+    transform: translateX(0);
+  }
+}
+
+@include mq(md) {
+  .drawer {
+    display: block;
+  }
+}
+
+// ドロワーヘッダー
+.drawer__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: rem(20) rem(20);
+  border-bottom: rem(1) solid #eee;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+
+.drawer__logo {
+  font-size: rem(24);
+  font-weight: 700;
+  color: #062856;
+  text-decoration: none;
+  letter-spacing: rem(1);
+
+  // MIESMAのAを赤い家アイコンにする（必要に応じて調整）
+  // ここではテキストのみで実装
+}
+
+.drawer__close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: rem(30);
+  height: rem(30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: rem(28);
+  line-height: 1;
+  transition: color 0.3s ease;
+
+  @media(any-hover: hover) {
+    &:hover {
+      color: #333;
+    }
+  }
+}
+
+.drawer__close-icon {
+  display: block;
+}
+
+.drawer__body {
+  width: 100%;
+  height: fit-content;
+  padding: rem(20) 0 rem(30);
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  max-width: rem(295);
+  margin: auto;
+}
+
+.drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: rem(30);
+  padding: 0 rem(20);
+}
+
+.drawer__item {
+  border-bottom: rem(1) solid #eee;
+}
+
+.drawer__link {
+  color: #333;
+  font-size: rem(16);
+  font-weight: $bold;
+  line-height: 1.6;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: rem(15) 0;
+  transition: color 0.3s ease;
+  width: 100%;
+
+  @media(any-hover: hover) {
+    &:hover {
+      color: #C1272D;
+    }
+  }
+}
+
+.drawer__toggle-icon {
+  color: #C1272D;
+  font-size: rem(20);
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: rem(10);
+}
+
+// サブメニュー
+.drawer__submenu {
+  display: none;
+  padding-left: rem(20);
+  padding-top: rem(10);
+  padding-bottom: rem(10);
+
+  &.js-show {
+    display: block;
+  }
+}
+
+.drawer__subitem {
+  margin-bottom: rem(8);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.drawer__sublink {
+  color: #333;
+  font-size: rem(14);
+  font-weight: 400;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: rem(8);
+  padding: rem(8) 0;
+  transition: color 0.3s ease;
+
+  @media(any-hover: hover) {
+    &:hover {
+      color: #C1272D;
+    }
+  }
+}
+
+.drawer__subicon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(20);
+  height: rem(20);
+  border-radius: 50%;
+  background: #062856;
+  color: #fff;
+  font-size: rem(12);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+// ボタンエリア
+.drawer__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+  padding: 0 rem(20);
+}
+
+.drawer__btn {
+  display: block;
+  padding: rem(6) rem(20);
+  border-radius: rem(4);
+  color: #fff;
+  font-size: rem(16);
+  font-weight: 400;
+  text-decoration: none;
+  text-align: center;
+  transition: opacity 0.3s ease;
+
+  @media(any-hover: hover) {
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  &--red {
+    background: #C1272D;
+  }
+
+  &--blue {
+    background: #062856;
+  }
+}
+
+.p-header__contactArea {
+  display: flex;
+}
+
+.p-header__contactList {
+  display: grid;
+  gap: rem(6);
+  grid-template-columns: rem(35) rem(35);
+}
+
+.p-header__contactItem {}
+
+.p-header__contactLink {}
+
+
+/* ===============================================
+# ハンバーガーメニューアイコン
+=============================================== */
+.drawer__icon {
+  display: none;
+  position: fixed;
+  z-index: 103;
+  top: rem(20);
+  right: rem(20);
+  width: rem(30);
+  height: rem(24);
+  flex-direction: column;
+  justify-content: space-between;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  pointer-events: auto;
+  transition: right 0.3s ease;
+
+  @include mq("md") {
+    width: rem(20);
+    height: rem(15);
+    top: rem(15);
+  }
+
+  &--bar {
+    width: 100%;
+    height: rem(1);
+    background: #333;
+    border-radius: rem(2);
+    transition: all 0.3s ease;
+  }
+
+  &.js-show {
+    .drawer__icon--bar {
+      background: #333;
+    }
+
+    .drawer__icon--bar:nth-of-type(1) {
+      transform: rotate(45deg) translate(rem(7.5), rem(7.5));
+    }
+
+    .drawer__icon--bar:nth-of-type(2) {
+      opacity: 0;
+      transform: translateX(rem(-10));
+    }
+
+    .drawer__icon--bar:nth-of-type(3) {
+      transform: rotate(-45deg) translate(rem(7.5), rem(-7.5));
+    }
+  }
+}
+
+@include mq(md) {
+  .drawer__icon {
+    display: flex;
+
+    &.js-show {
+      // メニューの幅（280pxまたは80vw） + 余白（20px）の位置に移動
+      // calc()を使って動的に計算
+      right: calc(#{rem(280)} + #{rem(20)});
+    }
+  }
+
+  // メニューの幅が80vwの場合の対応
+  @media (max-width: 350px) {
+    .drawer__icon.js-show {
+      right: calc(80vw + #{rem(20)});
+    }
+  }
+}
+
+/* ===============================================
+# スクロールロック（ドロワー開閉時）
+=============================================== */
+body.noscroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}

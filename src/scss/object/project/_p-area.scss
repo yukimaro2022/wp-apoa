@@ -1,0 +1,627 @@
+@use "foundation"as *;
+
+.p-area {
+  margin-top: rem(135);
+
+  @include mq("md") {
+    margin-top: rem(94);
+  }
+
+  .p-breadcrumb__inner {
+    max-width: 100%;
+  }
+}
+
+.l-breadcrumb {}
+
+
+.p-breadcrumb__icon {}
+
+.p-area__inner {}
+
+.p-area__ttl {
+  max-width: rem(920);
+  width: 100%;
+  margin-inline: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-title {}
+
+.--04 {}
+
+.p-area__txt {
+  max-width: rem(996);
+  margin: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+    margin-top: rem(20);
+  }
+}
+
+.p-area__content {
+  position: relative;
+  z-index: 1;
+}
+
+.p-area__wrapper {
+  max-width: rem(1080);
+  margin-inline: auto;
+  margin-top: rem(40);
+  text-align: center;
+  position: relative;
+
+  // SVGの地図を小さくする（レスポンシブ対応）
+  svg {
+    width: 100%;
+    max-width: rem(323); // SVGの元の幅
+    height: auto;
+    aspect-ratio: 323 / 556; // アスペクト比を維持
+
+    @include mq("md") {
+      margin: auto;
+      aspect-ratio: 300 / 300;
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    // 767px以下では地図の下に項目を縦並び
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; // 擬似要素のはみ出しを防ぐ
+    margin-top: rem(0);
+  }
+
+  // SVGのhover時にキャラクター画像を表示
+  // iga-imgのSVG内のpathにhoverした時に--01のタイトル左側にキャラクター画像を表示
+  &:has(.iga-img .iga:hover) .p-area__container .p-area__container-items.--01 .p-area__container-ttl::before,
+  &:has(svg.iga-img:hover) .p-area__container .p-area__container-items.--01 .p-area__container-ttl::before,
+  &:has(.p-area__container-items.--01:hover) .p-area__container .p-area__container-items.--01 .p-area__container-ttl::before,
+  &:has(.iga-img .iga:hover) .p-area__container .p-area__container-items.--01 .p-area__container-ttl::after,
+  &:has(svg.iga-img:hover) .p-area__container .p-area__container-items.--01 .p-area__container-ttl::after,
+  &:has(.p-area__container-items.--01:hover) .p-area__container .p-area__container-items.--01 .p-area__container-ttl::after {
+    opacity: 1 !important;
+  }
+
+  // tyuusei-imgのSVG内のpathにhoverした時に--02のタイトル左側にキャラクター画像を表示
+  &:has(.tyuusei-img .tyuusei:hover) .p-area__container .p-area__container-items.--02 .p-area__container-ttl::before,
+  &:has(svg.tyuusei-img:hover) .p-area__container .p-area__container-items.--02 .p-area__container-ttl::before,
+  &:has(.p-area__container-items.--02:hover) .p-area__container .p-area__container-items.--02 .p-area__container-ttl::before,
+  &:has(.tyuusei-img .tyuusei:hover) .p-area__container .p-area__container-items.--02 .p-area__container-ttl::after,
+  &:has(svg.tyuusei-img:hover) .p-area__container .p-area__container-items.--02 .p-area__container-ttl::after,
+  &:has(.p-area__container-items.--02:hover) .p-area__container .p-area__container-items.--02 .p-area__container-ttl::after {
+    opacity: 1 !important;
+  }
+
+  // higasikisyu-imgのSVG内のpathにhoverした時に--03のタイトル左側にキャラクター画像を表示
+  &:has(.higasikisyu-img .higasikisyu:hover) .p-area__container .p-area__container-items.--03 .p-area__container-ttl::before,
+  &:has(svg.higasikisyu-img:hover) .p-area__container .p-area__container-items.--03 .p-area__container-ttl::before,
+  &:has(.p-area__container-items.--03:hover) .p-area__container .p-area__container-items.--03 .p-area__container-ttl::before,
+  &:has(.higasikisyu-img .higasikisyu:hover) .p-area__container .p-area__container-items.--03 .p-area__container-ttl::after,
+  &:has(svg.higasikisyu-img:hover) .p-area__container .p-area__container-items.--03 .p-area__container-ttl::after,
+  &:has(.p-area__container-items.--03:hover) .p-area__container .p-area__container-items.--03 .p-area__container-ttl::after {
+    opacity: 1 !important;
+  }
+
+  // hokusei-imgのSVG内のpathにhoverした時に--04のタイトル左側にキャラクター画像を表示
+  &:has(.hokusei-img .hokusei:hover) .p-area__container .p-area__container-items.--04 .p-area__container-ttl::before,
+  &:has(svg.hokusei-img:hover) .p-area__container .p-area__container-items.--04 .p-area__container-ttl::before,
+  &:has(.p-area__container-items.--04:hover) .p-area__container .p-area__container-items.--04 .p-area__container-ttl::before,
+  &:has(.hokusei-img .hokusei:hover) .p-area__container .p-area__container-items.--04 .p-area__container-ttl::after,
+  &:has(svg.hokusei-img:hover) .p-area__container .p-area__container-items.--04 .p-area__container-ttl::after,
+  &:has(.p-area__container-items.--04:hover) .p-area__container .p-area__container-items.--04 .p-area__container-ttl::after {
+    opacity: 1 !important;
+  }
+
+  // minamiise-imgのSVG内のpathにhoverした時に--05のタイトル左側にキャラクター画像を表示
+  &:has(.minamiise-img .minamiise:hover) .p-area__container .p-area__container-items.--05 .p-area__container-ttl::before,
+  &:has(svg.minamiise-img:hover) .p-area__container .p-area__container-items.--05 .p-area__container-ttl::before,
+  &:has(.p-area__container-items.--05:hover) .p-area__container .p-area__container-items.--05 .p-area__container-ttl::before,
+  &:has(.minamiise-img .minamiise:hover) .p-area__container .p-area__container-items.--05 .p-area__container-ttl::after,
+  &:has(svg.minamiise-img:hover) .p-area__container .p-area__container-items.--05 .p-area__container-ttl::after,
+  &:has(.p-area__container-items.--05:hover) .p-area__container .p-area__container-items.--05 .p-area__container-ttl::after {
+    opacity: 1 !important;
+  }
+}
+
+.p-area__container-ttl {
+  max-width: rem(140);
+  width: 100%;
+  padding: rem(2) rem(6);
+  text-align: center;
+  font-size: clamp(rem(14), 2.6vw, rem(20)); // 767pxまで縮小
+  border-radius: rem(10);
+  position: relative;
+
+  @media (max-width: 767px) {
+    font-size: rem(16);
+    max-width: 100%;
+  }
+
+  &.--red {
+    background-color: $red;
+    color: $white;
+  }
+
+  &.--black {
+    background-color: $theme;
+    color: $white;
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: rem(-20);
+    right: rem(-80);
+    width: rem(66);
+    height: rem(64);
+    background: url('../img/character/character5.png') no-repeat center center / contain;
+    z-index: -1;
+    opacity: 0; // デフォルトで非表示
+    transition: opacity 0.3s ease; // ホバー時のアニメーション
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: rem(150);
+    height: rem(150);
+    background: url('../img/icon/icon-red.png') no-repeat center center / contain;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+
+    @include mq("md") {
+      display: none;
+    }
+  }
+
+  // JavaScriptで追加されたクラスで表示
+  &.js-show-character::before {
+    opacity: 1 !important;
+  }
+}
+
+
+.p-area__container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; // SVGのhoverを可能にするため、マウスイベントを通過させる
+
+  @media (max-width: 767px) {
+    // モバイル時は相対配置に変更
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-top: rem(20);
+    pointer-events: auto; // モバイル時は通常通り
+  }
+}
+
+.p-area__container-items {
+  position: absolute;
+  pointer-events: auto; // コンテナアイテム自体はクリック可能にする
+
+  // 767px以下では地図の下に縦並び
+  @media (max-width: 767px) {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-top: rem(20);
+    margin-bottom: rem(20);
+  }
+
+  // 767pxまでは現在の位置で縮小（vw単位で調整）
+  &.--01 {
+    top: min(rem(70), 8vw);
+    left: min(rem(180), 23.5vw);
+
+    &:hover .p-area__container-ttl::after {
+      opacity: 1;
+    }
+
+    .p-area__container-ttl::after {
+      left: 155%;
+      top: 3.25rem;
+      z-index: 0;
+    }
+
+    // 右側に斜めの線
+    &::after {
+      content: "";
+      position: absolute;
+      top: 90%;
+      right: rem(-133);
+      width: rem(106);
+      height: rem(2);
+      background-color: $red;
+      transform: translateY(-80%) rotate(45deg);
+      transform-origin: left center;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+
+    // 円形ノード（線の右端に配置）
+    &::before {
+      content: "";
+      position: absolute;
+      top: 60%;
+      right: rem(-75);
+      width: rem(12);
+      height: rem(12);
+      background-color: $red;
+      border-radius: 50%;
+      // 線の右端の位置に配置（45度回転した線の端）
+      // 線の長さ80px、45度回転なので、X方向: 80 * cos(45°) ≈ 56.56px、Y方向: 80 * sin(45°) ≈ 56.56px
+      transform: translateY(calc(-50% + #{rem(100.56)})) translateX(rem(36.36));
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+  }
+
+  &.--02 {
+    top: min(rem(180), 23.5vw);
+    left: min(rem(80), 10.6vw);
+
+    &:hover .p-area__container-ttl::after {
+      opacity: 1;
+    }
+
+    .p-area__container-ttl::after {
+      left: 100%;
+      top: 1.25rem;
+      transform: translateX(145%);
+    }
+
+    // 右側に斜めの線
+    &::after {
+      content: "";
+      position: absolute;
+      top: 56%;
+      right: rem(-128);
+      width: rem(188);
+      height: rem(2);
+      background-color: $red;
+      transform: translateY(-50%) rotate(12deg);
+      transform-origin: left center;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+
+    // 円形ノード（線の右端に配置）
+    &::before {
+      content: "";
+      position: absolute;
+      top: 43%;
+      right: rem(-76);
+      width: rem(12);
+      height: rem(12);
+      background-color: $red;
+      border-radius: 50%;
+      // 線の右端の位置に配置（45度回転した線の端）
+      transform: translateY(calc(-50% + #{rem(54.56)})) translateX(rem(56.56));
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+  }
+
+  &.--03 {
+    bottom: min(rem(80), 10.4vw);
+    left: min(rem(120), 11.2vw);
+
+    &:hover .p-area__container-ttl::after {
+      opacity: 1;
+    }
+
+    .p-area__container-ttl::after {
+      left: 100%;
+      top: 1.25rem;
+      transform: translateX(80%);
+    }
+
+    // 右側に斜めの線
+    &::after {
+      content: "";
+      position: absolute;
+      top: 23%;
+      right: rem(-40);
+      width: rem(135);
+      height: rem(2);
+      background-color: $red;
+      transform: translateY(-50%) rotate(24deg);
+      transform-origin: left center;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+
+    // 円形ノード（線の右端に配置）
+    &::before {
+      content: "";
+      position: absolute;
+      top: 21%;
+      right: rem(25);
+      width: rem(12);
+      height: rem(12);
+      background-color: $red;
+      border-radius: 50%;
+      // 線の右端の位置に配置（45度回転した線の端）
+      transform: translateY(calc(-50% + #{rem(56.56)})) translateX(rem(56.56));
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+  }
+
+  &.--04 {
+    top: 0;
+    right: rem(50);
+
+    .p-area__container-ttl::after {
+      content: "";
+      position: absolute;
+      width: rem(150);
+      height: rem(150);
+      background: url('../img/icon/icon-blue.png') no-repeat center center / contain;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      left: 100%;
+      top: 1.25rem;
+      transform: translateX(-230%);
+      z-index: 0;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+
+    // 左側に斜めの線
+    &::after {
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: rem(-160);
+      width: rem(148);
+      height: rem(2);
+      background-color: $theme;
+      transform: translateY(-50%) rotate(-16deg);
+      transform-origin: right center;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+
+    // 円形ノード（線の左端に配置）
+    &::before {
+      content: "";
+      position: absolute;
+      top: 67%;
+      left: rem(-105);
+      width: rem(12);
+      height: rem(12);
+      background-color: $theme;
+      border-radius: 50%;
+      // 線の左端の位置に配置（-45度回転した線の端）
+      transform: translateY(calc(-50% - #{rem(56.56)})) translateX(rem(-56.56));
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+  }
+
+  &.--05 {
+    bottom: min(rem(70), 7.8vw);
+    right: 0;
+
+    .p-area__container-ttl::after {
+      content: "";
+      position: absolute;
+      width: rem(150);
+      height: rem(150);
+      background: url('../img/icon/icon-blue.png') no-repeat center center / contain;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      left: 100%;
+      top: -5.75rem;
+      transform: translateX(-240%);
+      z-index: 0;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+
+    // 左側に斜めの線
+    &::after {
+      content: "";
+      position: absolute;
+      top: 8%;
+      left: rem(-163);
+      width: rem(144);
+      height: rem(2);
+      background-color: #333333;
+      transform: translateY(-50%) rotate(7deg);
+      transform-origin: right center;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+
+    // 円形ノード（線の左端に配置）
+    &::before {
+      content: "";
+      position: absolute;
+      top: 33%;
+      left: rem(-116);
+      width: rem(12);
+      height: rem(12);
+      background-color: #333333;
+      border-radius: 50%;
+      // 線の左端の位置に配置（-45度回転した線の端）
+      transform: translateY(calc(-50% - #{rem(56.56)})) translateX(rem(-56.56));
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+  }
+}
+
+.p-area__container-item {
+  margin-top: rem(10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: rem(300);
+  justify-content: left;
+  margin-left: rem(20);
+  gap: rem(5);
+
+  @media (max-width: 767px) {
+    margin-left: 0;
+    justify-content: center;
+    max-width: 100%;
+  }
+}
+
+.p-area__container-links {
+  border: rem(1) solid #DB8E91;
+  border-radius: rem(10);
+  display: inline-block;
+  padding: rem(2) rem(10);
+  font-size: clamp(rem(12), 2.3vw, rem(18)); // 767pxまで縮小
+  letter-spacing: 0;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+
+  @media (max-width: 767px) {
+    font-size: rem(14);
+    padding: rem(5) rem(12);
+  }
+
+  .p-area__container-items.--01 &:hover,
+  .p-area__container-items.--02 &:hover,
+  .p-area__container-items.--03 &:hover {
+    background-color: $red;
+    color: $white;
+    border-color: $white;
+  }
+
+  .p-area__container-items.--04 &:hover,
+  .p-area__container-items.--05 &:hover {
+    background-color: $theme;
+    color: $white;
+    border-color: $white;
+  }
+}
+
+.minamiise {
+  fill: #D6D6D6;
+  transition: fill 0.3s ease;
+
+  &:hover {
+    fill: #062856;
+  }
+}
+
+.higasikisyu {
+  fill: #D6D6D6;
+  transition: fill 0.3s ease;
+
+  &:hover {
+    fill: #ff0000;
+  }
+}
+
+.tyuusei {
+  fill: #D6D6D6;
+  transition: fill 0.3s ease;
+}
+
+
+.hokusei {
+  fill: #D6D6D6;
+  transition: fill 0.3s ease;
+
+  &:hover {
+    fill: #062856;
+  }
+}
+
+.iga {
+  fill: #D6D6D6;
+  transition: fill 0.3s ease;
+}
+
+
+
+.iga-img:hover .iga {
+  fill: $red;
+}
+
+.p-area__wrapper:has(.p-area__container-items.--01:hover) .iga {
+  fill: $red;
+}
+
+
+.hokusei-img:hover .hokusei {
+  fill: #062856;
+}
+
+.p-area__wrapper:has(.p-area__container-items.--04:hover) .hokusei {
+  fill: #062856;
+}
+
+.tyuusei-img:hover .tyuusei {
+  fill: $red;
+}
+
+.p-area__wrapper:has(.p-area__container-items.--02:hover) .tyuusei {
+  fill: $red;
+}
+
+.minamiise-img:hover .minamiise {
+  fill: #062856;
+
+}
+
+.p-area__wrapper:has(.p-area__container-items.--05:hover) .minamiise {
+  fill: #062856;
+}
+
+.higasikisyu-img:hover .higasikisyu {
+  fill: $red;
+
+}
+
+.p-area__wrapper:has(.p-area__container-items.--03:hover) .higasikisyu {
+  fill: $red;
+}

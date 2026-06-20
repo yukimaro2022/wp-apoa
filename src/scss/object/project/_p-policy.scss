@@ -1,0 +1,259 @@
+@use "foundation"as *;
+
+.p-policy {
+  margin-top: rem(135);
+  padding-bottom: rem(50);
+
+  @include mq("md") {
+    margin-top: rem(100);
+    padding-bottom: rem(32);
+  }
+
+  .p-breadcrumb__inner {
+    max-width: rem(1056);
+    width: 100%;
+
+    @include mq("md") {
+      max-width: 100%;
+    }
+  }
+}
+
+.p-policy__inner {
+  max-width: rem(1120);
+  padding-left: $padding-pc;
+  padding-right: $padding-pc;
+  margin: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-policy__ttl {
+  padding-left: rem(68) !important;
+  margin-top: rem(24);
+
+  @include mq("md") {
+    padding-left: rem(46);
+  }
+}
+
+.p-policy__content {
+  margin: auto;
+  max-width: rem(970);
+  width: 100%;
+  margin-top: rem(38);
+
+  @include mq("md") {
+    max-width: 100%;
+    margin-top: rem(24);
+  }
+
+  // WordPressエディタで入力されたコンテンツのスタイル
+  h2 {
+    margin-top: rem(32);
+    margin-bottom: rem(16);
+    font-size: rem(20);
+    font-weight: $bold;
+    padding-left: rem(16);
+    border-left: rem(4) solid #999999;
+    line-height: 1.4;
+
+    @include mq("md") {
+      margin-top: rem(24);
+      font-size: rem(18);
+    }
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h3 {
+    margin-top: rem(24);
+    margin-bottom: rem(12);
+    font-size: rem(18);
+    font-weight: $bold;
+    line-height: 1.4;
+
+    @include mq("md") {
+      margin-top: rem(20);
+      font-size: rem(16);
+    }
+  }
+
+  p {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: 1.8;
+    color: $black;
+
+    @include mq("md") {
+      font-size: rem(14);
+      line-height: 1.7;
+    }
+  }
+
+  ul,
+  ol {
+    margin-top: rem(16);
+    padding-left: rem(24);
+
+    @include mq("md") {
+      padding-left: rem(20);
+    }
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  li {
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: 1.8;
+    color: $black;
+
+    @include mq("md") {
+      font-size: rem(14);
+      line-height: 1.7;
+    }
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  a {
+    color: $red;
+    text-decoration: underline;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  strong {
+    font-weight: $bold;
+  }
+
+  em {
+    font-style: italic;
+  }
+}
+
+.p-policy__section {
+  margin-top: rem(40);
+
+  @include mq("md") {
+    margin-top: rem(32);
+  }
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.p-policy__sectionTtl {
+  margin-top: rem(32);
+  font-size: rem(20);
+  font-weight: $bold;
+
+  @include mq("md") {
+    margin-top: rem(24);
+    font-size: rem(18);
+  }
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.p-policy__text {
+  margin-top: rem(16);
+  font-size: rem(16);
+  line-height: 1.8;
+  color: $black;
+
+  @include mq("md") {
+    font-size: rem(14);
+    line-height: 1.7;
+  }
+}
+
+.p-policy__list {
+  margin-top: rem(16);
+  padding-left: rem(24);
+  list-style-type: disc;
+
+  @include mq("md") {
+    padding-left: rem(20);
+  }
+}
+
+.p-policy__listItem {
+  margin-top: rem(8);
+  font-size: rem(16);
+  line-height: 1.8;
+  color: $black;
+
+  @include mq("md") {
+    font-size: rem(14);
+    line-height: 1.7;
+  }
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.p-policy__contact {
+  margin-top: rem(24);
+  padding: rem(24);
+  background-color: #F7F7F7;
+  border-radius: rem(8);
+
+  @include mq("md") {
+    padding: rem(16);
+  }
+}
+
+.p-policy__contactText {
+  font-size: rem(16);
+  line-height: 1.8;
+  color: $black;
+
+  @include mq("md") {
+    font-size: rem(14);
+    line-height: 1.7;
+  }
+
+  a {
+    color: $red;
+    text-decoration: underline;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.p-policy__updateDate {
+  margin-top: rem(40);
+  font-size: rem(14);
+  color: #999999;
+  text-align: right;
+
+  @include mq("md") {
+    margin-top: rem(32);
+    font-size: rem(12);
+    text-align: left;
+  }
+}

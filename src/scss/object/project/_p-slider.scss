@@ -1,0 +1,85 @@
+@use "foundation"as *;
+
+.p-slider {
+  width: 100%;
+
+  @keyframes zoomUp {
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(1.15);
+    }
+  }
+
+  .swiper-slide-active .p-slider__img,
+  .swiper-slide-duplicate-active .p-slider__img,
+  .swiper-slide-prev .p-slider__img {
+    animation: zoomUp 10s linear 0s 1 normal both;
+  }
+
+  .swiper-pagination-bullets.swiper-pagination-horizontal {
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+
+
+    @include mq("md") {
+      text-align: center;
+    }
+  }
+
+  .swiper-pagination-bullet {
+    background-color: transparent;
+    background: url(../img/) center center / contain no-repeat;
+    border-radius: unset;
+    height: 15px;
+    width: 15px;
+    opacity: 1;
+
+
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: transparent;
+    background: url(../img/) center center / contain no-repeat;
+    border-radius: unset;
+    height: 15px;
+    opacity: 1;
+    width: 15px;
+  }
+
+
+}
+
+.p-slider__img {
+  height: 100%;
+
+  img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    height: auto;
+    display: block;
+    object-fit: cover;
+
+  }
+}
+
+.p-slider__slide {
+  overflow: hidden;
+}
+
+.p-slider__btn {
+  width: 60px;
+  height: 60px;
+}
+
+.p-slider__pagination {
+  position: absolute;
+  bottom: 30px !important;
+  right: auto;
+  left: auto;
+  width: auto;
+}

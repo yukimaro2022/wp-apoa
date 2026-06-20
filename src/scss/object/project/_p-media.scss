@@ -1,0 +1,63 @@
+@use "foundation"as *;
+
+.p-media {
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: rem(20);
+
+  @include mq("md") {
+    flex-direction: column-reverse;
+
+  }
+
+
+}
+
+.foo {
+  font-size: rem(100);
+}
+
+
+
+.p-media__head {
+  font-size: rem(30);
+
+  @include mq("md") {
+    font-size: rem(100);
+  }
+}
+
+.p-media__txt {
+  font-size: rem(20);
+
+  @include mq("lg") {
+    color: pink;
+  }
+
+  @include mq("md") {
+    font-size: rem(40);
+    color: red;
+  }
+}
+
+.p-media__img {
+  width: 40%;
+
+  @include mq("md") {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+
+  }
+
+}
+
+.p-media__body {
+  width: 50%;
+
+  @include mq("md") {
+    width: 100%;
+    margin-top: rem(30);
+  }
+}

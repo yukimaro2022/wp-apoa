@@ -1,0 +1,23 @@
+@use "foundation"as *;
+
+
+$alignList: Left,
+Center,
+Right,
+Justify;
+
+@each $align in $alignList {
+  .u-text#{$align} {
+    text-align: #{$align} !important;
+  }
+}
+
+@include mq(md) {
+
+  @each $align in $alignList {
+    .u-textMd#{$align} {
+      text-align: #{$align} !important;
+    }
+  }
+
+}

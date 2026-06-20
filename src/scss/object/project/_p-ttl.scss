@@ -1,0 +1,89 @@
+@use "foundation"as *;
+
+.p-ttl {
+  font-size: rem(24);
+  padding-left: rem(30);
+  position: relative;
+  width: fit-content;
+  padding-left: rem(50);
+
+  @include mq("md") {
+    font-size: rem(20);
+    text-align: left;
+    width: fit-content;
+  }
+
+  &.--01 {
+    &::before {
+      content: "";
+      display: inline-block;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-65%);
+      width: rem(28);
+      height: rem(28);
+      display: inline-block;
+      background-image: url(../img/icon/icon-hand.svg);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+  }
+
+  &.--02 {
+    padding-left: rem(30);
+    position: relative;
+    line-height: .8;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      position: absolute;
+      top: 50%;
+      left: 0;
+
+      transform: translateY(-50%);
+      width: rem(28);
+      height: rem(28);
+      display: inline-block;
+      background-image: url(../img/icon/icon--search01.png);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+  }
+
+  &.--03 {
+    padding-left: rem(42);
+    position: relative;
+    line-height: .8;
+  }
+
+  &.--03 {
+    padding-left: rem(42);
+    position: relative;
+    line-height: .8;
+
+    &:before {
+      content: "";
+      position: absolute;
+      background-image: url(../img/icon/icon-star.svg);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center center;
+      width: rem(34);
+      height: rem(34);
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  span {
+    display: inline-block;
+    margin-left: rem(12);
+    color: $red;
+    font-size: rem(12);
+  }
+}

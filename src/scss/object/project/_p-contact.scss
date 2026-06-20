@@ -1,0 +1,246 @@
+@use "foundation"as *;
+
+.p-contact {
+  margin-top: rem(135);
+  margin-bottom: rem(80);
+
+  @include mq("md") {
+    margin-top: rem(100);
+    margin-bottom: rem(52);
+  }
+
+  .p-breadcrumb__inner {
+    max-width: rem(1056);
+    width: 100%;
+  }
+}
+
+.p-contact__inner {
+  max-width: rem(1120);
+  padding-left: $padding-pc;
+  padding-right: $padding-pc;
+  margin: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-contact__ttl {
+  padding-left: rem(68) !important;
+  margin-top: rem(24);
+
+  @include mq("md") {
+    padding-left: rem(46);
+  }
+}
+
+.p-title {}
+
+.--07 {}
+
+.p-contact__txt {
+  margin-top: rem(38);
+  font-size: rem(18);
+  font-weight: 300;
+  letter-spacing: 0;
+  list-style: 1;
+}
+
+.p-contact__content {
+  margin: auto;
+  max-width: rem(628);
+  width: 100%;
+  margin-left: rem(64);
+
+  @include mq("md") {
+    max-width: 100%;
+    margin-left: rem(0);
+  }
+}
+
+.p-contact__wrapper {
+  display: flex;
+  align-items: center;
+  gap: rem(34);
+  margin-top: rem(20);
+  margin: auto;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+}
+
+.p-contact__body {
+  width: 100%;
+  border-radius: rem(14);
+  padding: rem(24) rem(10);
+
+  a {
+    display: flex;
+    gap: rem(40);
+    justify-content: center;
+
+    @include mq("md") {
+      display: block;
+      justify-content: end;
+      gap: 0;
+    }
+  }
+
+  @include mq("md") {
+    padding: rem(16) rem(10);
+  }
+
+  &.--01 {
+    border: 1px solid;
+    background-color: $red;
+    color: $white;
+  }
+
+  &.--02 {
+    color: $white;
+    border: 1px solid $theme;
+    background-color: $theme;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+
+    a {
+      color: inherit;
+    }
+
+    .p-contact__right-ttl {
+      color: inherit;
+    }
+
+    .p-contact__right-ttl span {
+      transition: color 0.3s ease;
+    }
+
+    &:hover {
+      background-color: $white;
+      color: $theme;
+      border-color: $theme;
+    }
+  }
+
+  figure {
+
+    height: auto;
+
+    @include mq("md") {
+      display: none;
+    }
+  }
+}
+
+.--01 {}
+
+.p-contact__left-ttl,
+.p-contact__right-ttl {
+  padding-left: rem(0) !important;
+  margin-top: rem(15);
+}
+
+.p-contact__right-ttl {
+  text-align: left;
+
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: rem(20);
+    height: rem(20);
+  }
+
+  span {
+    position: relative;
+    display: inline-block;
+    padding-left: rem(32);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: rem(8);
+      left: 0;
+      width: rem(20);
+      height: rem(20);
+      background-color: currentColor;
+      -webkit-mask-image: url(../img/icon-email.svg);
+      mask-image: url(../img/icon-email.svg);
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      transition: background-color 0.3s ease;
+    }
+  }
+
+  @include mq("md") {
+    text-align: center;
+  }
+}
+
+.--08 {}
+
+.--02 {}
+
+.p-contact__right-ttl,
+.p-contact__left-ttl {
+
+  font-size: rem(20);
+  letter-spacing: 1.4;
+
+  @include mq("md") {
+    font-size: rem(16) !important;
+  }
+}
+
+.p-contact__left-tel,
+.p-contact__right-tel {
+  text-align: center;
+  font-size: rem(20);
+  letter-spacing: 1.4;
+  font-weight: $bold;
+}
+
+// 送信完了ページ
+.p-contact__complete {
+  margin-top: rem(40);
+  text-align: center;
+}
+
+.p-contact__complete-text {
+  font-size: rem(18);
+  font-weight: 300;
+  line-height: 2;
+
+  @include mq("md") {
+    font-size: rem(16);
+  }
+}
+
+.p-contact__complete-btn {
+  margin-top: rem(40);
+}
+
+.p-contact__complete-link {
+  display: inline-block;
+  max-width: rem(280);
+  width: 100%;
+  padding: rem(14) rem(24);
+  background-color: $red;
+  color: $white;
+  font-size: rem(16);
+  font-weight: $bold;
+  border-radius: rem(8);
+  text-align: center;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}

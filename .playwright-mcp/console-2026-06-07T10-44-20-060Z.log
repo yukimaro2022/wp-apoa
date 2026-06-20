@@ -1,0 +1,8 @@
+[     983ms] [WARNING] jQuery.Deferred exception: initSearchToggle is not defined ReferenceError: initSearchToggle is not defined
+    at HTMLDocument.<anonymous> (http://miesma.local/wp-content/themes/wp-miesma/js/script.js?ver=1.0.1:1192:5)
+    at e (http://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js?ver=1.0.1:2:30038)
+    at t (http://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js?ver=1.0.1:2:30340) undefined @ http://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js?ver=1.0.1:1
+[     997ms] Uncaught ReferenceError: initSearchToggle is not defined
+    at <anonymous> (http://miesma.local/wp-content/themes/wp-miesma/js/script.js?ver=1.0.1:1191:4)
+    at e (http://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js?ver=1.0.1:1:30037)
+    at t (http://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js?ver=1.0.1:1:30339)

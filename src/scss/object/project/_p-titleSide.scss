@@ -1,0 +1,8 @@
+@use "foundation"as *;
+
+.p-titleSide {
+  font-size: rem(18);
+  letter-spacing: .004em;
+  padding-bottom: rem(12);
+  border-bottom: rem(1) solid;
+}

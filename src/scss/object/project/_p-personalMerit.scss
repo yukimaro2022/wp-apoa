@@ -1,0 +1,213 @@
+@use "foundation"as *;
+
+.p-personalMerit {
+  padding-block: rem(50);
+  font-family: "Noto Sans", sans-serif;
+
+  @include mq("md") {
+    padding-block: rem(40);
+  }
+}
+
+.p-personalMerit__inner {
+  max-width: rem(1120);
+  margin-inline: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-personalMerit__head {
+  text-align: center;
+  font-style: italic;
+}
+
+.p-personalMerit__caption {
+  position: relative;
+  display: inline-block;
+  font-size: rem(18);
+  line-height: rem(26);
+  color: $text;
+  margin: 0;
+  padding-inline: rem(24);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: rem(2);
+    height: rem(20);
+    background-color: $text;
+  }
+
+  &::before {
+    left: rem(8);
+    transform: translateY(-50%) rotate(-25deg);
+  }
+
+  &::after {
+    right: rem(8);
+    transform: translateY(-50%) rotate(25deg);
+  }
+
+  @include mq("md") {
+    font-size: rem(16);
+
+    &::before,
+    &::after {
+      height: rem(18);
+    }
+  }
+}
+
+.p-personalMerit__ttl {
+  font-size: rem(24);
+  line-height: 1.5;
+  color: $text;
+  font-weight: $regular;
+  margin: 0;
+
+  @include mq("md") {
+    font-size: rem(22);
+  }
+}
+
+.p-personalMerit__sub {
+  display: block;
+  font-size: rem(12);
+  line-height: 1;
+  color: $red;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: rem(8);
+}
+
+.p-personalMerit__content {
+  margin-top: rem(25);
+  display: grid;
+  grid-template-columns: rem(500) 1fr;
+  gap: rem(79);
+  align-items: center;
+
+  @include mq("md") {
+    grid-template-columns: 1fr;
+    gap: rem(30);
+    margin-top: rem(20);
+  }
+}
+
+.p-personalMerit__figure {
+  margin: 0;
+  border-radius: rem(10);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: bottom;
+  }
+}
+
+.p-personalMerit__body {
+  position: relative;
+}
+
+.p-personalMerit__text {
+  font-size: rem(16);
+  line-height: rem(27);
+  color: $text;
+  font-style: italic;
+  margin: 0;
+
+  @include mq("md") {
+    font-size: rem(15);
+    line-height: 1.7;
+  }
+}
+
+.p-personalMerit__btnWrap {
+  position: relative;
+  margin-top: rem(32);
+  max-width: rem(272);
+  margin-inline-start: auto;
+  padding-top: rem(24);
+  margin: rem(10) auto;
+
+  @include mq("md") {
+    margin-inline: auto;
+    margin-top: rem(28);
+  }
+}
+
+.p-personalMerit__btnLabel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(233);
+  max-width: calc(100% - #{rem(20)});
+  height: rem(42);
+  background-color: $white;
+  border: 1px solid $red;
+  border-radius: rem(4);
+  color: $red;
+  font-size: rem(12);
+  font-weight: $bold;
+  line-height: 1;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.p-personalMerit__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(8);
+  width: 100%;
+  min-height: rem(63);
+  padding-block: rem(24) rem(16);
+  padding-inline: rem(20);
+  background-color: $red;
+  border-radius: rem(4);
+  color: $white;
+  font-size: rem(20);
+  font-weight: $bold;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity 0.3s;
+
+  @include mq("md") {
+    font-size: rem(18);
+    min-height: rem(56);
+  }
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.p-personalMerit__btnTxt {
+  display: inline-block;
+}
+
+.p-personalMerit__btnIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: rem(8);
+
+  img {
+    width: rem(6);
+    height: rem(9);
+    display: block;
+    filter: brightness(0) invert(1);
+  }
+}

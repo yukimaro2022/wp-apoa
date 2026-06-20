@@ -1,0 +1,414 @@
+@use "foundation"as *;
+
+.p-info {
+  padding-top: rem(80);
+  padding-bottom: rem(50);
+}
+
+.p-info__inner {
+  display: flex;
+  gap: rem(40);
+  align-items: stretch;
+  max-width: rem(1020);
+  width: 100%;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-info__left,
+.p-info__right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.p-info__left {
+  max-width: rem(442);
+  width: 100%;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-info__ttl {
+  font-size: rem(24);
+  font-weight: $bold;
+  margin-bottom: rem(30);
+
+
+  span {
+    display: inline-block;
+    margin-left: rem(12);
+    color: $red;
+    font-size: rem(12);
+    font-weight: $regular;
+  }
+}
+
+.p-info__ttlSub {
+  color: #062856 !important;
+  font-size: rem(12);
+  font-weight: $bold;
+  margin-left: rem(12);
+  display: inline-block;
+  color: $red;
+  font-size: rem(12);
+  font-weight: $regular;
+}
+
+.p-info__wrapper {
+  margin-top: rem(20);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+
+
+  @include mq("md") {
+    margin-top: rem(0);
+  }
+}
+
+// お知らせ（左側）
+.p-news__wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100%;
+}
+
+.p-news__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+
+  &.--02 {
+    flex-direction: row;
+  }
+
+  &.--03 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: rem(40);
+
+    @include mq("md") {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+.p-news__item {
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    text-decoration: none;
+    color: $text;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.p-news__date {
+  font-size: rem(14);
+  color: $text;
+  display: block;
+  font-weight: $bold;
+}
+
+.p-news__ttl {
+  font-size: rem(16);
+  line-height: 1.6;
+  margin: 0;
+  color: $text;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// コラム（右側）
+.p-column__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+
+  @include mq("md") {
+    gap: rem(10);
+  }
+}
+
+.p-column__item {
+  a {
+    display: grid;
+    grid-template-columns: 1fr 1.9fr;
+    gap: rem(0) rem(10);
+    text-decoration: none;
+    color: $text;
+    background-color: $red;
+    border-radius: rem(10);
+    padding: rem(20);
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  figure {
+    grid-row: 1 / 3;
+    aspect-ratio: 164 / 154;
+    margin: 0;
+    overflow: hidden;
+    border-radius: rem(4);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.p-column__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  color: $white;
+}
+
+.p-column__ttl {
+  font-size: rem(18);
+  font-weight: $bold;
+  line-height: $line-height-heading;
+  margin: 0;
+  align-self: center;
+  color: $white;
+}
+
+.p-column__text {
+  font-size: rem(14);
+  line-height: 1.6;
+  margin: 0;
+  color: $white;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ボタン
+.p-info__btn {
+  margin-top: auto;
+  padding-top: rem(60);
+
+  @include mq("md") {
+    padding-top: rem(30);
+  }
+
+  &.--02 {
+    @include mq("md") {
+      margin-top: rem(30) !important;
+      text-align: left;
+    }
+  }
+
+  a {
+
+    max-width: rem(226);
+    width: 100%;
+
+    span {
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: rem(-10);
+        rotate: 45deg;
+        border-right: rem(1) solid $white;
+        border-top: rem(1) solid $white;
+        width: rem(6);
+        height: rem(6);
+      }
+    }
+  }
+}
+
+.p-btn {
+
+
+  &.--black {
+
+    .btn__link,
+    .p-btn__link {
+      background-color: $theme;
+      color: $white;
+      border: 1px solid $theme;
+      border-radius: rem(10);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+      min-height: rem(44);
+      line-height: 1.4;
+
+      span::before {
+        transition: border-color 0.3s;
+      }
+
+      &:hover {
+        background-color: $white;
+        color: $theme;
+        border-color: $theme;
+
+        span::before {
+          border-right-color: $theme;
+          border-top-color: $theme;
+        }
+      }
+
+      span {
+        font-size: rem(16);
+      }
+    }
+
+    &.--02 {
+      max-width: rem(226);
+      width: 100%;
+    }
+  }
+
+  a {
+    span {
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: rem(-10);
+        rotate: 45deg;
+        border-right: rem(1) solid $white;
+        border-top: rem(1) solid $white;
+        width: rem(6);
+        height: rem(6);
+      }
+    }
+  }
+
+  &.--red {
+    .p-btn__link {
+      border-radius: rem(10);
+      border: 1px solid $red;
+      background-color: $red;
+      color: $white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+      min-height: rem(44);
+      line-height: 1.4;
+
+      span::before {
+        transition: border-color 0.3s;
+      }
+
+      &:hover {
+        background-color: $white;
+        color: $red;
+        border-color: $red;
+
+        span::before {
+          border-right-color: $red;
+          border-top-color: $red;
+        }
+      }
+
+      span {
+        font-size: rem(16);
+      }
+    }
+  }
+}
+
+// レスポンシブ対応（767px以下）
+@include mq(md) {
+  .p-info {
+    padding: rem(40) 0;
+  }
+
+  .p-info__inner {
+    flex-direction: column;
+    gap: rem(40);
+  }
+
+  .p-info__left {
+    order: 1;
+  }
+
+  .p-info__right {
+    order: 2;
+  }
+
+  .p-column__item {
+    a {
+      gap: rem(16);
+
+      @include mq("md") {
+        padding: rem(15) rem(10);
+        display: grid;
+        column-gap: rem(2);
+        gap: rem(10);
+        grid-template-columns: 1fr 1.3fr;
+      }
+    }
+
+    figure {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+
+      @include mq("md") {
+        aspect-ratio: 132 / 124;
+        max-width: rem(132);
+        grid-column: 2 / 1;
+      }
+    }
+  }
+
+  .p-column__body {
+    gap: rem(12);
+  }
+
+  .p-column__ttl {
+    font-size: rem(16);
+    grid-row: 1 / 2;
+  }
+
+  .p-column__text {
+    font-size: rem(13);
+    grid-column: 2 / 2;
+    grid-row: 2 / 2;
+  }
+}

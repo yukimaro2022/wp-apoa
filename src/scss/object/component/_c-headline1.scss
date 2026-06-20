@@ -1,0 +1,25 @@
+@use "foundation"as *;
+
+
+.c-headline1__main {
+  font-size: rem(30);
+  border-left: 2px solid $theme;
+  padding-left: rem(30);
+
+
+
+  @include mq("md") {
+    font-size: rem(20);
+    padding-left: rem(22);
+  }
+}
+
+.c-headline1__sub {
+  margin-top: rem(14);
+  font-size: rem(16);
+
+  @include mq("md") {
+    margin-top: rem(26);
+    padding-left: rem(22);
+  }
+}

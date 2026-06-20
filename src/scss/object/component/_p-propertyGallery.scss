@@ -1,0 +1,150 @@
+@use "foundation"as *;
+
+.p-propertyGallery {
+  display: flex;
+  gap: rem(20);
+  margin-bottom: rem(20);
+  background-color: $gray2;
+  padding: rem(35) rem(35) rem(0);
+
+  @include mq("md") {
+    flex-direction: column-reverse;
+    gap: rem(12);
+    padding: rem(16);
+  }
+}
+
+.p-propertyGallery__main {
+  width: rem(496);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  @include mq("md") {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 716 / 416;
+  }
+
+  .swiper-wrapper {
+    display: flex;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    width: 100%;
+    flex-shrink: 0;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 485 / 345;
+    }
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: rem(40);
+    height: rem(40);
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    color: #fff;
+    margin-top: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    &::after {
+      font-size: rem(16);
+      font-weight: bold;
+    }
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    @include mq("md") {
+      width: rem(32);
+      height: rem(32);
+
+      &::after {
+        font-size: rem(12);
+      }
+    }
+  }
+
+  .swiper-button-next {
+    right: rem(16);
+
+    @include mq("md") {
+      right: rem(8);
+    }
+  }
+
+  .swiper-button-prev {
+    left: rem(16);
+
+    @include mq("md") {
+      left: rem(8);
+    }
+  }
+}
+
+.p-propertyGallery__thumbs {
+  width: rem(130);
+  flex-shrink: 0;
+
+  @include mq("md") {
+    width: 100%;
+    height: 100%;
+    order: -1;
+  }
+
+  .swiper-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    @include mq("md") {
+      flex-direction: row;
+      height: auto;
+    }
+  }
+
+  .swiper-slide {
+    width: 100%;
+    flex-shrink: 0;
+    height: auto !important;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+    overflow: hidden;
+    border: 2px solid transparent;
+    aspect-ratio: 130 / 101;
+
+    @include mq("md") {
+      width: calc(25% - rem(6));
+      flex: 0 0 calc(33% - rem(6));
+      aspect-ratio: 1;
+      ;
+    }
+
+    &.swiper-slide-thumb-active {
+      opacity: 1;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+
+    }
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}

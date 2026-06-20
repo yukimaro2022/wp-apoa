@@ -1,0 +1,262 @@
+@use "foundation"as *;
+
+.p-introduce {
+  background-color: #F6F6F6;
+  padding: rem(80) 0;
+  margin-top: rem(50);
+  display: none;
+
+  @include mq("md") {
+    padding: rem(32) 0;
+    margin-top: 0;
+  }
+}
+
+.p-introduce__inner {
+  max-width: rem(1120);
+  margin-inline: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+    padding-bottom: rem(60);
+  }
+}
+
+.p-introduce__wrapper {
+  text-align: center;
+  margin-bottom: rem(60);
+
+  @include mq("md") {
+    margin-bottom: rem(36);
+  }
+}
+
+.p-introduce__ttl {
+  font-size: rem(32);
+  font-weight: $bold;
+  line-height: $line-height-heading;
+  color: $text;
+  margin-bottom: rem(10);
+  max-width: rem(290);
+  margin-right: auto;
+  margin-left: auto;
+  padding-inline: rem(20);
+  position: relative;
+
+  @include mq("md") {
+    line-height: 1.4;
+  }
+
+  span {
+    font-size: rem(18);
+  }
+
+  &:before {
+    background-color: #000;
+    top: 0;
+    content: "";
+    display: block;
+    height: rem(30);
+    left: rem(54);
+    position: absolute;
+    rotate: -45deg;
+    width: rem(3);
+
+
+  }
+
+  &:after {
+    background-color: #000;
+    top: 0;
+    content: "";
+    display: block;
+    height: rem(30);
+    position: absolute;
+    right: rem(54);
+    rotate: 45deg;
+    width: rem(3);
+
+
+  }
+
+  @include mq(md) {
+    font-size: rem(24);
+  }
+}
+
+.p-introduce__span {
+  display: block;
+  font-size: rem(14);
+  color: $text;
+  letter-spacing: 0.1em;
+  color: $red;
+}
+
+.p-introduce__content {
+  margin-bottom: rem(60);
+
+  @include mq("md") {
+    margin-bottom: rem(30);
+  }
+}
+
+.p-introduce__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: rem(30) rem(80);
+
+  @include mq(md) {
+    grid-template-columns: 1fr;
+    gap: rem(30);
+  }
+}
+
+.p-introduce__item {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.p-introduce__label {
+  display: inline-block;
+  background-color: $red;
+  color: $white;
+  font-size: rem(12);
+  font-weight: $bold;
+  padding: rem(6) rem(12);
+  width: fit-content;
+  letter-spacing: 0.05em;
+  position: absolute;
+  border-radius: rem(14) 0 rem(14) 0;
+  ;
+}
+
+.p-introduce__item figure {
+  width: 100%;
+  overflow: hidden;
+  border-radius: rem(4);
+
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.p-introduce__body {
+  display: flex;
+  flex-direction: column;
+  gap: rem(10);
+  margin-top: rem(20);
+}
+
+.p-introduce__ttlA4 {
+  font-size: rem(20);
+  letter-spacing: 2px;
+  font-weight: $bold;
+  line-height: $line-height-heading;
+  color: $text;
+  margin: 0;
+
+  @include mq(md) {
+    font-size: rem(18);
+  }
+}
+
+.p-introduce__text {
+  font-size: rem(16);
+  line-height: $line-height-base;
+  color: $text;
+  margin: 0;
+  font-weight: $bold;
+}
+
+.p-introduce__btn {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  position: relative;
+}
+
+.p-introduce__btnText {
+  font-size: rem(12);
+  color: $text;
+  border-radius: rem(4);
+  font-weight: $bold;
+  background-color: $white;
+  border: 3px solid $red;
+  color: $red;
+  padding-block: rem(12);
+  padding-inline: rem(20);
+  position: relative;
+  z-index: 1;
+}
+
+.p-introduce__btnLink {
+  display: inline-block;
+  margin-top: rem(-40);
+  padding-top: rem(28) !important;
+  padding-bottom: rem(16) !important;
+  font-size: rem(18) !important;
+  position: absolute;
+  margin-top: 0 !IMPORTANT;
+  bottom: -50px;
+
+  &::after {
+    content: ">";
+    display: inline-block;
+    margin-left: rem(8);
+    font-size: inherit;
+  }
+
+  @include mq("md") {
+    max-width: rem(272) !important;
+    width: 100%;
+    font-size: rem(18) !important;
+    border-radius: rem(4) !important;
+    padding-inline: rem(32) !important;
+  }
+}
+
+.p-btn {
+  &.--02 {
+    max-width: rem(242);
+    width: 100%;
+
+    a {
+      text-align: center;
+      display: inline-block;
+      width: 100%;
+      border-radius: rem(14);
+    }
+
+    &.--red {
+      background-color: $red;
+      color: $white;
+      padding: rem(6) rem(46);
+      border-radius: rem(10);
+      text-decoration: none;
+      display: inline-block;
+      font-size: rem(16);
+      font-weight: $bold;
+      transition: opacity 0.3s;
+      max-width: rem(300);
+      margin-top: rem(60);
+
+      @include mq(md) {
+        max-width: rem(226);
+        width: 100%;
+      }
+
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+@use "foundation"as *;
+
+.l-sec {
+  padding: rem(60) 0 rem(80);
+
+  @include mq(md) {
+    padding: rem(80) 0 rem(100);
+  }
+
+  &01 {
+    padding: rem(56) 0 rem(110);
+
+    @include mq(md) {
+      padding: rem(72) 0 rem(92);
+    }
+  }
+
+
+}

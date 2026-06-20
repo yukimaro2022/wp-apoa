@@ -1,0 +1,63 @@
+@use "foundation"as *;
+
+.u-font14 {
+  font-size: rem(14);
+
+}
+
+.u-font16 {
+  font-size: rem(16);
+
+}
+
+.u-font18 {
+  font-size: rem(18);
+
+  @include mq("md") {
+    font-size: rem(16);
+  }
+
+}
+
+.u-font20 {
+  font-size: rem(20);
+
+  @include mq("md") {
+    font-size: rem(16);
+  }
+}
+
+.u-font22 {
+  font-size: rem(22);
+
+  @include mq("md") {
+    font-size: rem(18);
+  }
+}
+
+
+.u-font24 {
+  font-size: rem(24);
+
+  @include mq("md") {
+    font-size: rem(18);
+  }
+}
+
+
+.u-font28 {
+  font-size: rem(28);
+
+}
+
+
+.u-font32 {
+  font-size: rem(32);
+
+}
+
+.u-font40 {
+  font-size: rem(40);
+
+
+}

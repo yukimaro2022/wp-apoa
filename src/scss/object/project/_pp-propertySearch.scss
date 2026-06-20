@@ -1,0 +1,211 @@
+@use "foundation"as *;
+
+.p-propertySearch {
+  padding-top: rem(135);
+  padding-bottom: rem(32);
+  background-color: rgba(246, 246, 246, 1);
+
+  @include mq("md") {
+    margin-top: rem(0);
+    padding-top: rem(128);
+  }
+}
+
+.p-propertySearch__wrapper {
+  // max-width: rem(1000);
+  margin: auto;
+
+  p {
+    margin-bottom: rem(30);
+
+    @include mq("md") {
+      margin-bottom: rem(20);
+    }
+  }
+
+  position: relative;
+
+  svg {
+    position: relative;
+    width: 100%;
+
+    @include mq("md") {
+      display: none;
+    }
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    bottom: rem(-30);
+    right: 0;
+    width: rem(100);
+    height: rem(122);
+    z-index: -1;
+    background-image: url("../img/character/character2.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: 1;
+
+    @include mq("md") {
+      display: none;
+    }
+  }
+}
+
+// Swiperスライダー（767px以下で表示）
+.p-propertySearch__swiper-container {
+  display: none;
+  overflow: hidden;
+  margin-top: rem(40);
+  padding: 0 rem(20);
+
+  @media (max-width: 767px) {
+    display: block;
+  }
+}
+
+.p-propertySearch__swiper {
+  position: relative;
+  padding-bottom: rem(60);
+  overflow: visible;
+}
+
+// スライドのスタイル
+.p-propertySearch__swiper .swiper-slide {
+  width: auto;
+  height: auto;
+}
+
+.p-propertySearch__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: rem(20);
+  min-height: rem(150);
+  width: 100%;
+
+  @include mq("md") {
+    min-height: unset;
+    padding: 0;
+  }
+}
+
+.p-propertySearch__txt {
+  margin-left: rem(104);
+
+  @include mq("md") {
+    font-size: rem(14);
+    margin-top: rem(20);
+    text-align: left;
+    margin-left: rem(0);
+  }
+}
+
+.p-propertySearch__link {
+  display: block;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(rem(-2));
+  }
+}
+
+.p-propertySearch__icon {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(80);
+  height: rem(80);
+
+  @include mq("md") {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+// ナビゲーション
+.p-propertySearch__swiper-nav {
+  position: absolute;
+  bottom: rem(-15);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: rem(16) rem(20);
+}
+
+.p-propertySearch__swiper-progress {
+  flex: 1;
+  height: rem(2);
+  background-color: rgba(202, 202, 202, 1);
+  border-radius: rem(1);
+  margin-right: rem(20);
+  overflow: hidden;
+  max-width: rem(162);
+}
+
+.p-propertySearch__swiper-progress-bar {
+  height: 100%;
+  background-color: $red;
+  border-radius: rem(1);
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.p-propertySearch__swiper-buttons {
+  display: flex;
+  gap: rem(12);
+}
+
+.p-propertySearch__swiper-button-prev,
+.p-propertySearch__swiper-button-next {
+  width: rem(40);
+  height: rem(40);
+  border-radius: 50%;
+  background-color: $red;
+  color: $white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  padding: 0;
+
+  svg {
+    width: rem(12);
+    height: rem(12);
+    stroke: currentColor;
+  }
+
+  &:hover {
+    background-color: darken($red, 10%);
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.p-propertySearch__swiper-button-prev.swiper-button-disabled,
+.p-propertySearch__swiper-button-next.swiper-button-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+
+  &:hover {
+    transform: none;
+  }
+}

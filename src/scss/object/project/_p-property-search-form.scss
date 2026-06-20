@@ -1,0 +1,270 @@
+@use "foundation"as *;
+
+.p-property-search-form {
+  margin-top: rem(60);
+}
+
+
+.p-property-search-form__innerArea {
+  position: relative;
+  width: 100%;
+  max-width: rem(994);
+  margin: auto;
+  border: 1px solid;
+
+  @include mq("md") {
+    max-width: rem(340);
+  }
+}
+
+// 上部の赤い検索バー
+.p-property-search-form__header {
+  background-color: #bf1f2a;
+  padding-block: rem(12);
+  padding-inline: rem(34) rem(34);
+  width: 100%;
+  width: fit-content;
+  border-radius: rem(40);
+  position: absolute;
+  top: rem(-20);
+  left: rem(45);
+  letter-spacing: 0;
+
+  @include mq("md") {
+    padding-block: rem(12);
+    padding-inline: rem(10);
+    top: rem(-30);
+    margin-left: auto;
+    left: 0;
+
+  }
+}
+
+
+
+.p-property-search-form__header-inner {
+  display: flex;
+  align-items: center;
+  gap: rem(12);
+  max-width: rem(1120);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.p-property-search-form__icon {
+  width: rem(20);
+  height: rem(20);
+  color: $white;
+  flex-shrink: 0;
+}
+
+.p-property-search-form__header-text {
+  color: $white;
+  font-size: rem(24);
+  font-weight: $regular;
+  letter-spacing: 0.02em;
+
+  @include mq("md") {
+    font-size: rem(20);
+
+  }
+}
+
+// メインコンテンツエリア（黒背景）
+.p-property-search-form__main {
+
+  padding-block: rem(60) rem(34);
+  padding-inline: rem(20);
+  width: 100%;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: rem(0);
+    right: rem(30);
+    width: rem(122);
+    height: rem(148);
+    background-image: url(../img/character/character2.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    @include mq("md") {
+      width: rem(87);
+      height: rem(104);
+      right: rem(20);
+    }
+  }
+
+  @include mq("md") {
+    padding-block: rem(24) rem(34);
+    padding-inline: rem(16);
+  }
+}
+
+.p-property-search-form__inner {
+  max-width: rem(1120);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.p-property-search-form__form {
+  width: 100%;
+}
+
+.p-property-search-form__grid {
+  display: flex;
+  gap: rem(64);
+  align-items: start;
+  max-width: rem(760);
+  margin-left: rem(32);
+  align-items: end;
+  padding-left: $padding-pc;
+  padding-right: $padding-pc;
+
+  @include mq("md") {
+    flex-direction: column;
+    gap: rem(13);
+    margin-left: rem(0);
+  }
+}
+
+.p-property-search-form__field {
+  width: 100%;
+  max-width: rem(260);
+}
+
+.p-property-search-form__label {
+  display: block;
+  color: $black;
+  font-weight: $bold;
+  font-size: rem(20);
+  font-weight: $regular;
+  margin-bottom: rem(8);
+  letter-spacing: 0.02em;
+
+  @include mq("md") {
+    font-size: rem(18);
+    margin-bottom: rem(18);
+    text-align: center;
+    margin-top: rem(20);
+  }
+}
+
+.p-property-search-form__select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.p-property-search-form__select {
+  width: 100%;
+  max-width: rem(262);
+  border: rem(1) solid #333;
+  border-radius: rem(8);
+  padding-block: rem(12);
+  padding-inline: rem(16);
+  padding-right: rem(40);
+  color: #999;
+  font-size: rem(16);
+  font-weight: $regular;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ccc' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right rem(16) center;
+  transition: all 0.2s ease;
+
+  @include mq("md") {
+    padding-block: rem(10);
+    padding-inline: rem(14);
+    padding-right: rem(36);
+    font-size: rem(14);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #555;
+    color: $black;
+  }
+
+  &:hover {
+    border-color: #555;
+  }
+
+  option {
+    background-color: #1a1a1a;
+    color: $white;
+    font-size: rem(18);
+    padding: rem(8);
+  }
+}
+
+// 右側のコンテナ
+.p-property-search-form__right {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  flex: 1;
+
+  @include mq("md") {
+    gap: rem(12);
+    width: 100%;
+  }
+}
+
+// 価格帯と検索ボタンの行
+.p-property-search-form__field-row {
+  display: flex;
+  gap: rem(30);
+  align-items: flex-end;
+
+  @include mq("md") {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.p-property-search-form__field-row .p-property-search-form__field {
+  flex: 1;
+}
+
+// 検索ボタン
+.p-property-search-form__button {
+  background-color: #173156;
+  color: $white;
+  border: none;
+  border-radius: rem(8);
+  padding-block: rem(12);
+  padding-inline: rem(24);
+  font-size: rem(14);
+  font-weight: $bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+  flex-shrink: 0;
+
+  @include mq("md") {
+    padding-block: rem(10);
+    padding-inline: rem(20);
+    font-size: rem(12);
+    max-width: rem(110);
+    width: 100%;
+  }
+
+  &:hover {
+    background-color: $white;
+    color: #173156;
+    box-shadow: inset 0 0 0 rem(1) #173156;
+  }
+
+  &:active {
+    transform: translateY(rem(1));
+  }
+}
+
+.search-hidden-inputs {}

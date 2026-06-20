@@ -1,0 +1,44 @@
+@charset "UTF-8";
+
+// WordPress管理画面のカスタマイズ
+// カスタム投稿のプロパティ（property）のタクソノミー表示を横並びに変更
+
+.editor-post-taxonomies__hierarchical-terms-list {
+
+  // 親要素のスタイル
+  >li {
+    margin-bottom: 12px;
+
+    // 親要素のラベル部分
+    >label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    // 子要素のリストを横並びに
+    >ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 4px;
+      margin-left: 0;
+      margin-bottom: 0;
+      padding-left: 0;
+      list-style: none;
+
+      >li {
+        margin: 0;
+        padding: 0;
+
+        // チェックボックスとラベルのスタイル
+        label {
+          display: inline-flex;
+          align-items: center;
+          white-space: nowrap;
+          margin: 0;
+        }
+      }
+    }
+  }
+}

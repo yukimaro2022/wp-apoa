@@ -1,0 +1,422 @@
+@use "foundation"as *;
+
+.p-propertyCard {
+  background-color: #F5E6E8; // ピンク背景
+  padding-top: rem(100);
+  padding-bottom: rem(50);
+
+  @include mq("md") {
+    padding: rem(20) 0;
+    margin-top: rem(60);
+  }
+}
+
+.p-propertyCard__inner {
+  max-width: rem(1200);
+  margin-inline: auto;
+  padding: 0 rem(54);
+
+  @include mq("md") {
+    padding: 0 rem(16);
+  }
+}
+
+.p-propertyCard__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 50px;
+  max-width: rem(1075);
+  margin: auto;
+  background-color: $white;
+  border-radius: rem(10);
+
+  @include mq("md") {
+    flex-direction: column;
+    gap: rem(20);
+    display: block;
+    max-width: 100%;
+    background-color: unset;
+
+  }
+}
+
+.p-propertyCard__wrapper {
+  grid-column: 1 / 3;
+  padding-bottom: rem(18);
+
+  @include mq("md") {
+    padding: rem(20) rem(16);
+    margin-top: rem(20);
+    background-color: $white;
+  }
+}
+
+.p-propertyCard__content {
+  padding-top: rem(50);
+  padding-right: rem(40);
+
+  @include mq("md") {
+    padding-right: rem(0);
+    padding-top: rem(0);
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+// 左側：メイン画像
+.p-propertyCard__image {
+  flex: 1;
+  min-width: 0;
+
+  @include mq("md") {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.p-propertyCard__main {
+  height: rem(403);
+  overflow: hidden;
+  background-color: #F0F0F0;
+  flex-shrink: 0;
+
+  @include mq("md") {
+    width: 100%;
+    aspect-ratio: 505 / 403;
+    height: auto;
+    order: 1;
+  }
+
+  &.swiper {
+    position: relative;
+  }
+
+  .swiper-wrapper {
+    height: 100%;
+  }
+
+  .swiper-slide {
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+.p-propertyCard__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F0F0F0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// 所在地
+.p-propertyCard__location {
+  display: flex;
+  align-items: center;
+  gap: rem(8);
+  font-size: rem(14);
+  color: $text;
+
+  @include mq("md") {
+
+    flex-direction: column;
+    align-items: first baseline;
+  }
+
+  &-icon {
+    font-size: rem(10);
+    color: $text;
+  }
+
+  &-label {
+    font-weight: $bold;
+  }
+}
+
+// タイトル（アパート名）
+.p-propertyCard__title {
+  font-size: rem(24);
+  font-weight: $bold;
+  line-height: 1.4;
+  margin: 0;
+  color: $text;
+
+  @include mq("md") {
+    font-size: rem(20);
+  }
+}
+
+// 地域名
+.p-propertyCard__area {
+  font-size: rem(16);
+  color: $text;
+  margin: 0;
+}
+
+// おすすめポイント
+.p-propertyCard__appeal {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  margin-top: rem(-20);
+
+  &-icon {
+    font-size: rem(16);
+    margin-right: rem(4);
+  }
+
+  &-label {
+    display: flex;
+    align-items: center;
+    font-size: rem(14);
+    font-weight: $bold;
+    color: $text;
+    margin-bottom: rem(4);
+  }
+
+  &-text {
+    padding: rem(12) rem(16);
+    border: rem(2) solid $red;
+    border-radius: rem(8);
+    font-size: rem(14);
+    line-height: 1.6;
+    color: $text;
+    background-color: $white;
+  }
+}
+
+.p-propertyCard__appeal-label {
+  font-size: rem(10);
+  color: $red;
+  position: relative;
+  padding: rem(10);
+  padding-left: rem(16);
+  top: rem(24);
+  font-weight: 300;
+  background-color: #fff;
+  width: fit-content;
+  left: 17px;
+
+
+  &:before {
+    content: "";
+    position: absolute;
+    background-image: url(../img/icon/icon-hand.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: rem(14);
+    height: rem(14);
+    left: 0;
+    top: 50%;
+    transform: translateY(-70%);
+  }
+}
+
+// サムネイル画像（PC: タイトル下に2行3列グリッド、SP: 横スクロール）
+.p-propertyCard__thumbs {
+  width: 100%;
+  max-width: rem(480); // 140×3 + gap
+  margin-left: 0;
+  margin-top: rem(20);
+
+  @include mq("md") {
+    max-width: 100%;
+    margin-top: rem(12);
+    order: 2;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &.swiper {
+    overflow: visible;
+
+    @include mq("md") {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: rem(8);
+    height: auto;
+    width: 100%;
+
+    @include mq("md") {
+      grid-template-columns: repeat(6, rem(100));
+      grid-template-rows: 1fr;
+      gap: rem(6);
+      width: fit-content;
+      max-width: 100%;
+    }
+  }
+
+  .swiper-slide {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 140 / 81;
+    overflow: hidden;
+    border-radius: rem(4);
+    cursor: pointer;
+    border: rem(2) solid transparent;
+    transition: border-color 0.3s;
+    background-color: #F0F0F0;
+    box-sizing: border-box;
+
+    @include mq("md") {
+      width: rem(100) !important;
+      height: rem(82) !important;
+      min-width: rem(100);
+      max-width: rem(100);
+      aspect-ratio: auto;
+    }
+
+    &.swiper-slide-thumb-active {
+      border-color: $red;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+// 物件仕様テーブル
+.p-propertyCard__specs {
+  margin-top: rem(20);
+  width: 100%;
+  max-width: rem(1000);
+  margin: auto;
+
+  @include mq("md") {
+    margin-top: rem(0);
+  }
+}
+
+.p-propertyCard__table {
+  width: 100%;
+  border-collapse: collapse;
+
+  @include mq("md") {
+    margin-top: rem(20);
+  }
+
+  tbody {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: rem(12) rem(16);
+    width: 100%;
+
+    @include mq("md") {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: rem(12);
+    }
+  }
+}
+
+.p-propertyCard__row {
+  display: flex;
+  flex-direction: column;
+  gap: rem(4);
+}
+
+.p-propertyCard__label {
+  display: flex;
+  align-items: center;
+  gap: rem(4);
+  font-size: rem(12);
+  font-weight: $bold;
+  color: $text;
+  padding: 0;
+  border: none;
+
+  &-icon {
+    font-size: rem(8);
+    color: $text;
+  }
+}
+
+.p-propertyCard__value {
+  font-size: rem(14);
+  color: $text;
+  padding: 0;
+  border: none;
+}
+
+// ボタン
+.p-propertyCard__buttons {
+  display: flex;
+  gap: rem(16);
+  margin-top: auto;
+  padding-top: rem(20);
+  max-width: rem(516);
+  width: 100%;
+  margin: auto;
+
+  @include mq("md") {
+    flex-direction: column;
+    gap: rem(12);
+  }
+}
+
+.p-propertyCard__btn {
+  flex: 1;
+
+  @include mq("md") {
+    width: 100%;
+    max-width: rem(250);
+    margin: auto;
+  }
+
+  .btn__link,
+  .p-btn__link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: rem(12) rem(24);
+    border-radius: rem(10);
+    text-decoration: none;
+    transition: opacity 0.3s;
+    min-height: rem(44);
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    span {
+      font-size: rem(16);
+      font-weight: $bold;
+    }
+  }
+}
+
+.p-propertyCard__table tbody {
+  justify-items: center;
+
+  @include mq("md") {
+    justify-items: unset;
+  }
+}

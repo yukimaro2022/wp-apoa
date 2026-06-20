@@ -1,0 +1,64 @@
+@use "foundation"as *;
+
+.p-select {
+  margin-top: rem(44);
+  padding-block: rem(50) rem(60);
+  background-color: #F6F6F6;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(1130 / 1440 * 100%);
+    width: rem(118);
+    height: rem(106);
+    background-image: url(../img/character/character4.webp);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+
+    @include mq("md") {
+      left: calc(240 / 375 * 100%);
+      bottom: rem(15);
+      margin-top: rem(24);
+    }
+  }
+}
+
+.p-select__wrapper {
+  max-width: rem(1040);
+  margin: 0 auto;
+}
+
+.p-select__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(8);
+  max-width: rem(980);
+  margin-top: rem(30);
+  position: relative;
+}
+
+.p-select__item {
+  list-style: none;
+}
+
+.p-select__link {
+  display: inline-block;
+  letter-spacing: 0;
+  padding: rem(12) rem(10);
+  background-color: $white;
+  border: 1px solid $black;
+  color: $theme;
+  font-size: rem(14);
+  text-decoration: none;
+  border-radius: rem(10);
+  font-weight: $bold;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $theme;
+    color: $white;
+  }
+}

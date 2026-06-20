@@ -1,0 +1,80 @@
+@use "foundation"as *;
+
+.p-tag-cole {
+  padding-block: rem(50);
+  background-color: rgba(246, 246, 246, 1);
+}
+
+.p-tag-cole__inner {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: rem(118);
+}
+
+.p-tag-cole__container {
+  max-width: rem(700);
+}
+
+.p-tag-cole__map {
+  @include mq("md") {
+    display: none;
+  }
+}
+
+.p-tag-cole__wrapper {}
+
+.p-tag-cole__wrapper+.p-tag-cole__wrapper {
+  margin-top: rem(22);
+}
+
+.p-tag-cole__ttl {}
+
+.p-tag-cole__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.p-tag-cole__item {}
+
+@keyframes underline-slide {
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.p-tag-cole__link {
+  font-size: rem(12);
+  display: inline-block;
+  text-decoration: none;
+  position: relative;
+  border-radius: rem(4);
+  transition: background-color 0.3s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: rem(1);
+    background-color: $black;
+  }
+
+  &:hover {
+    background-color: #f0f0f0;
+
+    &::before {
+      animation: underline-slide 0.3s ease forwards;
+    }
+  }
+}

@@ -1,0 +1,243 @@
+@use "foundation"as *;
+
+.p-archive {
+  margin-top: rem(40);
+
+  @include mq("md") {
+    margin-top: rem(20);
+  }
+}
+
+.p-archive__inner {
+  max-width: rem(1200);
+  margin: 0 auto;
+  padding: 0 rem(20);
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+// ソート選択
+.p-archive__sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(12);
+  margin-bottom: rem(40);
+  padding-right: rem(12);
+
+  @include mq("md") {
+
+    justify-content: center;
+  }
+}
+
+.p-archive__linkText {
+  color: $red;
+  position: relative;
+  padding-right: rem(20);
+  flex-shrink: 0;
+  align-self: center;
+
+  a {
+    display: inline-block;
+    color: inherit;
+    border-bottom: rem(1) solid transparent;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-bottom-color: $red;
+    }
+
+    @include mq("md") {
+      font-size: rem(12);
+      line-height: 0;
+    }
+
+    &:before {
+      content: ">";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-60%);
+      width: rem(10);
+      font-size: rem(16);
+
+      @include mq("md") {
+        font-size: rem(24);
+      }
+    }
+  }
+}
+
+.p-archive__sort-label {
+  font-size: rem(16);
+  font-weight: $bold;
+  color: $text;
+  white-space: nowrap;
+}
+
+.p-archive__sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #f5f5f5;
+  border: none;
+  border-radius: rem(4);
+  padding: rem(12) rem(40) rem(12) rem(16);
+  font-size: rem(16);
+  font-weight: $bold;
+  color: $text;
+  cursor: pointer;
+  min-width: rem(200);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23333' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right rem(16) center;
+  background-size: rem(12) rem(8);
+  transition: background-color 0.3s;
+
+  @include mq("md") {
+    font-size: rem(12);
+  }
+
+  &:hover {
+    background-color: #e8e8e8;
+  }
+
+  &:focus {
+    outline: 2px solid $theme;
+    outline-offset: 2px;
+  }
+
+  @include mq("md") {
+    min-width: rem(180);
+    font-size: rem(14);
+    padding: rem(10) rem(36) rem(10) rem(14);
+  }
+}
+
+// 物件一覧
+.p-archive__list {
+  margin-top: rem(30);
+}
+
+.p-archive__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: rem(30);
+
+  @include mq("md") {
+    grid-template-columns: 1fr;
+    gap: rem(24);
+  }
+}
+
+.p-archive__item {
+  width: 100%;
+  border: 1px solid;
+  border-radius: rem(20);
+  overflow: hidden;
+  background-color: $white;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow:
+      0 rem(4) rem(12) rgba(0, 0, 0, 0.25),
+      0 rem(12) rem(32) rgba(0, 0, 0, 0.45);
+  }
+
+  a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  figure {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 300 / 210;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+// p-property__bodyのスタイルを追加
+.p-archive__item .p-property__body {
+  background-color: $white;
+  padding: rem(24) rem(20);
+  color: $white;
+}
+
+.p-property__swiper {
+  max-width: rem(1040);
+  width: 100%;
+  margin: auto;
+}
+
+.p-archive__item .p-property__tag {
+  background-color: $theme;
+  color: $white;
+  border-radius: rem(8);
+  font-weight: $bold;
+  padding: rem(8) rem(12);
+  display: inline-block;
+  border-radius: rem(4);
+  font-size: rem(18);
+  letter-spacing: .032em;
+}
+
+.p-archive__item .p-property__text {
+  font-size: rem(20);
+  font-weight: $bold;
+  margin: rem(8) 0;
+}
+
+.p-archive__item .p-property__price {
+  font-size: rem(24) !important;
+  font-weight: $bold;
+  margin-top: rem(8);
+  color: $red;
+
+  @include mq("md") {
+    font-size: rem(16);
+  }
+
+  span {
+    font-size: rem(20);
+    margin-left: rem(8);
+    display: inline-block;
+
+    @include mq("md") {
+      font-size: rem(16);
+    }
+  }
+}
+
+.p-archive__item .p-property__date {
+  font-size: rem(20);
+  font-weight: $bold;
+  color: rgba(51, 51, 51, 0.5);
+  margin-top: rem(8);
+  display: block;
+}
+
+.p-archive__no-results {
+  text-align: center;
+  padding: rem(40);
+  font-size: rem(16);
+  color: $text;
+}
+
+#js-scroll {
+  scroll-margin-top: 120px;
+}

@@ -1,0 +1,329 @@
+@use "foundation"as *;
+
+.p-footer {
+  background-color: #fff;
+  padding: rem(40) 0;
+  border-top: 1px solid #e0e0e0;
+
+  @include mq("md") {
+    padding: rem(24) 0;
+  }
+}
+
+.p-footer__inner {
+  max-width: rem(1080);
+  margin-inline: auto;
+  padding-inline: rem(40);
+
+  @include mq("md") {
+    padding-inline: rem(20);
+    max-width: rem(500);
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 100%;
+  }
+}
+
+// 上部エリア（ロゴ・電話番号とナビゲーションメニュー）
+.p-footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: rem(40);
+  align-items: center;
+
+  @include mq("md") {
+    flex-direction: column;
+    gap: rem(20);
+    margin-bottom: rem(20);
+  }
+}
+
+// 下部エリア（プライバシーポリシー等とコピーライト）
+.p-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: rem(40);
+  margin-top: rem(5);
+
+  @include mq("md") {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: rem(20);
+  }
+}
+
+// 左側エリア（ロゴ・電話番号）
+.p-footer__left {
+  display: flex;
+  flex-direction: column;
+  gap: rem(15);
+
+  @include mq("md") {
+    width: 100%;
+    gap: 0;
+  }
+}
+
+.p-footer__logo {
+  @include mq("md") {
+    order: 1;
+    margin-left: 0;
+    margin-bottom: rem(10);
+  }
+
+  img {
+    width: auto;
+    height: auto;
+    max-width: rem(274);
+
+    @include mq("md") {
+      max-width: rem(116);
+    }
+  }
+}
+
+.p-footer__info {
+  display: flex;
+  flex-direction: column;
+  gap: rem(5);
+
+  @include mq("md") {
+    order: 1;
+    align-items: flex-start;
+    margin-bottom: rem(15);
+  }
+}
+
+.p-footer__tel {
+  display: flex;
+  align-items: center;
+  gap: rem(8);
+  position: relative;
+  padding-left: rem(26);
+  font-size: rem(16);
+  color: $text;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: rem(20);
+    height: rem(20);
+    background-color: currentColor;
+    transform: translateY(-50%);
+    -webkit-mask-image: url(../img/icon/icon-email.svg);
+    mask-image: url(../img/icon/icon-email.svg);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+}
+
+
+.p-footer__telNumber {
+  font-size: rem(16);
+  color: $text;
+  text-decoration: none;
+  font-weight: $semibold;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.p-footer__time {
+  font-size: rem(12);
+  color: $black;
+  margin-left: rem(26);
+  text-align: center;
+  margin-top: rem(-8);
+}
+
+.p-footer__nav {
+  display: flex;
+  align-items: center;
+  max-width: rem(460);
+
+  @include mq("md") {
+    width: 100%;
+    order: 2;
+  }
+}
+
+.p-footer__navItems {
+  display: flex;
+  gap: rem(32);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+
+  @include mq("md") {
+    width: 100%;
+    gap: rem(16);
+  }
+}
+
+.p-footer__navItem {
+  list-style: none;
+}
+
+.p-footer__navLink {
+  font-size: rem(15);
+  color: $text;
+  text-decoration: none;
+
+  &:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+  }
+}
+
+.p-footer__menu {
+  @include mq("md") {
+    order: 1;
+    margin-bottom: rem(16);
+
+  }
+}
+
+.p-footer__items {
+  display: flex;
+  gap: rem(20);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  @include mq("md") {
+    gap: rem(40);
+  }
+}
+
+.p-footer__item {
+  list-style: none;
+}
+
+.p-footer__link {
+  font-size: rem(14);
+  color: $text;
+  text-decoration: none;
+
+  &:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+  }
+}
+
+// 右側エリア（SNSとコピーライト）
+.p-footer__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: rem(20);
+
+  @include mq("md") {
+    align-items: flex-start;
+    width: 100%;
+    order: 2;
+  }
+}
+
+.p-footer__sns {
+  @include mq("md") {
+    margin-bottom: rem(15);
+  }
+}
+
+.p-sns__items {
+  display: flex;
+  justify-content: end;
+  gap: rem(8);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  @include mq("md") {
+    justify-content: flex-start;
+  }
+}
+
+.p-sns__item {
+  list-style: none;
+}
+
+.p-sns__item a {
+  display: block;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 0.5;
+  }
+
+  img {
+    width: rem(30);
+    height: rem(30);
+    object-fit: contain;
+  }
+}
+
+.p-footer__copyRight {
+  @include mq("md") {
+    width: 100%;
+  }
+}
+
+.p-footer__copyRightText {
+  font-size: rem(12);
+  color: $black;
+  text-align: right;
+  line-height: 1.6;
+
+  @include mq("md") {
+    text-align: left;
+  }
+}
+
+.p-footer__copyRightLink {
+  color: $black;
+  text-decoration: underline;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+// モバイル時の順序調整
+// 767px以下では: ロゴ・電話番号 → ナビゲーションメニュー → プライバシーポリシー等 → SNSアイコン → コピーライト
+@include mq("md") {
+  .p-footer__top {
+    .p-footer__left {
+      order: 1;
+    }
+
+    .p-footer__nav {
+      order: 2;
+    }
+  }
+
+  .p-footer__bottom {
+    .p-footer__menu {
+      order: 1;
+      margin-top: rem(30);
+
+      @include mq("md") {
+        margin-top: rem(16);
+      }
+    }
+
+    .p-footer__right {
+      order: 2;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+@use "foundation"as *;
+
+.c-imgZoom {
+  position: relative;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    transition: transform .8s;
+  }
+}
+
+@media screen and (min-width:769px) {
+  .c-imgZoom:hover img {
+    transform: scale(1.2);
+    transition: transform .8s;
+
+  }
+}

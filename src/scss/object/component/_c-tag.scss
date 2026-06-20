@@ -1,0 +1,9 @@
+@use "foundation"as *;
+
+.c-tag {
+  font-size: rem(14);
+  color: $black;
+  border: 1px solid $gray1;
+  padding: rem(6) rem(8);
+  display: inline-block;
+}

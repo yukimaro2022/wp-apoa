@@ -1,0 +1,106 @@
+@use "foundation"as *;
+
+.p-404 {
+  margin-top: rem(135);
+  padding-bottom: rem(50);
+
+  @include mq("md") {
+    margin-top: rem(100);
+  }
+}
+
+.p-404__inner {
+  max-width: rem(900);
+  margin: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-404__wrapper {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  gap: rem(24);
+
+
+  figure {
+    margin-top: rem(45);
+    width: rem(190);
+  }
+}
+
+
+
+
+.p-404__ttl {
+  font-size: rem(180);
+  font-weight: $bold;
+
+  @include mq("md") {
+    font-size: rem(80);
+  }
+}
+
+.p-404__ttlSub {
+  font-size: rem(40);
+  font-weight: $bold;
+  margin-top: rem(-50);
+
+  @include mq("md") {
+    font-size: rem(24);
+    margin-top: rem(-24);
+  }
+}
+
+.p-404__txt {
+  font-size: rem(48);
+  font-weight: $bold;
+  text-align: center;
+
+  @include mq("md") {
+    font-size: rem(24);
+  }
+}
+
+.p-404__textArea {
+  margin-top: rem(54);
+
+  @include mq("md") {
+    margin-top: rem(32);
+  }
+}
+
+.p-404__txtSub {
+  margin-top: rem(26);
+
+  @include mq("md") {
+    margin-top: rem(16);
+  }
+}
+
+.p-404__btnArea {
+  display: flex;
+  gap: rem(40);
+  justify-content: center;
+
+  @include mq("md") {
+    flex-direction: column;
+    text-align: center;
+    gap: 0;
+  }
+}
+
+.p-404__btn {
+  margin-top: rem(58);
+
+  .p-btn__link {
+    min-width: rem(226);
+    border-radius: rem(10) !important;
+  }
+
+  @include mq("md") {
+    margin-top: rem(32);
+  }
+}

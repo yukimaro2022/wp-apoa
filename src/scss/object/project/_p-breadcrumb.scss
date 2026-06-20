@@ -1,0 +1,56 @@
+@use "foundation"as *;
+
+.p-breadcrumb {
+  padding-block: rem(20);
+  padding-inline: 0;
+}
+
+.p-breadcrumb__inner {
+  // max-width: rem(960);
+  margin-inline: auto;
+
+  @include mq("md") {
+    max-width: 100%;
+  }
+}
+
+.p-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: rem(12);
+  color: $text;
+}
+
+.p-breadcrumb__item {
+  display: flex;
+  align-items: center;
+}
+
+.p-breadcrumb__link {
+  color: $text;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #bf1f2a;
+    text-decoration: underline;
+  }
+}
+
+.p-breadcrumb__separator {
+  margin-inline: rem(8);
+  color: $text;
+}
+
+.p-breadcrumb__current {
+  color: $text;
+  font-weight: 500;
+}
+
+.wpcf7-spinner {
+  display: none;
+}

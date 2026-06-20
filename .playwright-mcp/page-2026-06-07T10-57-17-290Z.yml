@@ -1,0 +1,612 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - paragraph [ref=e5]: 三重の 不動産情報サイト
+        - link "ロゴ" [ref=e6] [cursor=pointer]:
+          - /url: http://miesma.local
+          - img "ロゴ" [ref=e7]
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: 三重県全域の不動産情報を掲載中！
+        - paragraph [ref=e10]:
+          - text: 現在
+          - generic [ref=e11]: 14件
+          - generic [ref=e12]: 公開中（2026年5月31日現在）
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - link "miesma.realestate@gmail.com" [ref=e15] [cursor=pointer]:
+            - /url: mailto:miesma.realestate@gmail.com
+            - generic [ref=e16]: miesma.realestate@gmail.com
+          - paragraph [ref=e17]: 受付時間 9:00～17:00
+        - link "物件検索" [ref=e18] [cursor=pointer]:
+          - /url: http://miesma.local/search/
+          - button [ref=e19]
+          - paragraph [ref=e20]: 物件検索
+      - navigation [ref=e21]:
+        - list [ref=e22]:
+          - listitem [ref=e23]:
+            - link "トップ" [ref=e24] [cursor=pointer]:
+              - /url: http://miesma.local/
+          - listitem [ref=e25]:
+            - link "物件種別で探す" [ref=e26] [cursor=pointer]:
+              - /url: http://miesma.local/propertysearch
+          - listitem [ref=e27]:
+            - link "地域で探す" [ref=e28] [cursor=pointer]:
+              - /url: http://miesma.local/area
+          - listitem [ref=e29]:
+            - link "購入・売却の流れ" [ref=e30] [cursor=pointer]:
+              - /url: http://miesma.local/flow
+          - listitem [ref=e31]:
+            - link "お知らせ" [ref=e32] [cursor=pointer]:
+              - /url: http://miesma.local/news
+          - listitem [ref=e33]:
+            - link "会社情報" [ref=e34] [cursor=pointer]:
+              - /url: http://miesma.local/company
+          - listitem [ref=e35]:
+            - link "お問い合わせ" [ref=e36] [cursor=pointer]:
+              - /url: http://miesma.local/contact
+  - main [ref=e37]:
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - heading "買う" [level=2] [ref=e42]
+          - list [ref=e44]:
+            - listitem [ref=e45] [cursor=pointer]:
+              - figure [ref=e47]:
+                - img "アイコン" [ref=e48]
+            - listitem [ref=e49] [cursor=pointer]:
+              - figure [ref=e51]:
+                - img "アイコン" [ref=e52]
+            - listitem [ref=e53]:
+              - link [ref=e54] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=land-for-sale
+                - figure [ref=e55]:
+                  - img "アイコン" [ref=e56]
+            - listitem [ref=e57]:
+              - link [ref=e58] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=store
+                - figure [ref=e59]:
+                  - img "アイコン" [ref=e60]
+            - listitem [ref=e61]:
+              - link [ref=e62] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=office
+                - figure [ref=e63]:
+                  - img "アイコン" [ref=e64]
+            - listitem [ref=e65]:
+              - link [ref=e66] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=bill-et-al
+                - figure [ref=e67]:
+                  - img "アイコン" [ref=e68]
+            - listitem [ref=e69]:
+              - link [ref=e70] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=factory
+                - figure [ref=e71]:
+                  - img "アイコン" [ref=e72]
+        - generic [ref=e73]:
+          - heading "借りる" [level=2] [ref=e74]
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - link [ref=e78] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=rental
+                - figure [ref=e79]:
+                  - img "アイコン" [ref=e80]
+            - listitem [ref=e81]:
+              - link [ref=e82] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=rental-store
+                - figure [ref=e83]:
+                  - img "アイコン" [ref=e84]
+            - listitem [ref=e85]:
+              - link [ref=e86] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=rental-office
+                - figure [ref=e87]:
+                  - img "アイコン" [ref=e88]
+            - listitem [ref=e89]:
+              - link [ref=e90] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=leased-land
+                - figure [ref=e91]:
+                  - img "アイコン" [ref=e92]
+            - listitem [ref=e93]:
+              - link [ref=e94] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=rental-parking-lot
+                - figure [ref=e95]:
+                  - img "アイコン" [ref=e96]
+            - listitem [ref=e97]:
+              - link [ref=e98] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=rental-warehouse
+                - figure [ref=e99]:
+                  - img "アイコン" [ref=e100]
+            - listitem [ref=e101]:
+              - link [ref=e102] [cursor=pointer]:
+                - /url: http://miesma.local/property/?land-category=rental-building
+                - figure [ref=e103]:
+                  - img "アイコン" [ref=e104]
+      - generic [ref=e105]:
+        - paragraph [ref=e106]: MIESMは大家さんの仲介手数料が0円♪
+        - paragraph [ref=e107]:
+          - link "物件検索" [ref=e108] [cursor=pointer]:
+            - /url: http://miesma.local/search
+    - generic [ref=e111]:
+      - heading "その他の方法で物件を探す" [level=2] [ref=e112]
+      - list [ref=e113]:
+        - listitem [ref=e114]:
+          - link "エリアから探す" [ref=e115] [cursor=pointer]:
+            - /url: http://miesma.local/propertysearch/?land-category=store
+        - listitem [ref=e116]:
+          - link "沿線・駅から探す" [ref=e117] [cursor=pointer]:
+            - /url: http://miesma.local/area/?land-category=store#js-scroll
+        - listitem [ref=e118]:
+          - link "地図から探す" [ref=e119] [cursor=pointer]:
+            - /url: http://miesma.local/area/?land-category=store
+    - generic [ref=e121]:
+      - heading "おすすめ物件 PICK UP" [level=2] [ref=e123]:
+        - text: おすすめ物件
+        - generic [ref=e124]: PICK UP
+      - generic [ref=e128]:
+        - group "10 / 14" [ref=e129]:
+          - link "ビル他 津市半田おお 2,000万円 更新日：2026.03.03" [ref=e130] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e5%8d%8a%e7%94%b0-2/
+            - figure [ref=e131]:
+              - img "津市半田雨" [ref=e132]
+            - generic [ref=e133]:
+              - paragraph [ref=e134]: ビル他
+              - paragraph [ref=e135]: 津市半田おお
+              - paragraph [ref=e136]: 2,000万円
+              - time [ref=e137]: 更新日：2026.03.03
+        - group "11 / 14" [ref=e138]:
+          - link "売土地 中勢地域 350万円 更新日：2026.03.08" [ref=e139] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-2/
+            - figure [ref=e140]:
+              - img "多気郡明和町山大淀いいい" [ref=e141]
+            - generic [ref=e142]:
+              - paragraph [ref=e143]: 売土地
+              - paragraph [ref=e144]: 中勢地域
+              - paragraph [ref=e145]: 350万円
+              - time [ref=e146]: 更新日：2026.03.08
+        - group "12 / 14" [ref=e147]:
+          - generic [ref=e148]: 売却済み
+          - link "マンションリフォーム 伊賀地域 111万円 更新日：2026.04.07" [ref=e149] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80/
+            - figure [ref=e150]:
+              - img "多気郡明和町山大淀ああああ" [ref=e151]
+            - generic [ref=e152]:
+              - paragraph [ref=e153]: マンションリフォーム
+              - paragraph [ref=e154]: 伊賀地域
+              - paragraph [ref=e155]: 111万円
+              - time [ref=e156]: 更新日：2026.04.07
+        - group "13 / 14" [ref=e157]:
+          - link "貸駐車場 津市半田あ 3,500万円 更新日：2026.04.07" [ref=e158] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e5%8d%8a%e7%94%b0/
+            - figure [ref=e159]:
+              - img "津市半田い" [ref=e160]
+            - generic [ref=e161]:
+              - paragraph [ref=e162]: 貸駐車場
+              - paragraph [ref=e163]: 津市半田あ
+              - paragraph [ref=e164]: 3,500万円
+              - time [ref=e165]: 更新日：2026.04.07
+        - group "14 / 14" [ref=e166]:
+          - link "倉庫工場 津市野田 320万円 更新日：2026.03.03" [ref=e167] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e9%87%8e%e7%94%b0/
+            - figure [ref=e168]:
+              - img "津市野田っっっっm" [ref=e169]
+            - generic [ref=e170]:
+              - paragraph [ref=e171]: 倉庫工場
+              - paragraph [ref=e172]: 津市野田
+              - paragraph [ref=e173]: 320万円
+              - time [ref=e174]: 更新日：2026.03.03
+        - group "1 / 14" [ref=e175]:
+          - generic [ref=e176]: 売却済み
+          - link "貸ビル他 伊賀地域 50,000万円 更新日：2026.04.05" [ref=e177] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80%e3%81%82%e3%81%82%e3%81%82%e3%81%82/
+            - figure [ref=e178]:
+              - img "多気郡明和町山大淀ああああ" [ref=e179]
+            - generic [ref=e180]:
+              - paragraph [ref=e181]: 貸ビル他
+              - paragraph [ref=e182]: 伊賀地域
+              - paragraph [ref=e183]: 50,000万円
+              - time [ref=e184]: 更新日：2026.04.05
+        - group "2 / 14" [ref=e185]:
+          - link "貸ビル他 多気郡明和町山大淀 4,000万円 更新日：2026.04.07" [ref=e186] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80%e3%81%a3%e3%81%a3%e3%81%a3m-2/
+            - figure [ref=e187]:
+              - img "多気郡明和町山大淀っっっm" [ref=e188]
+            - generic [ref=e189]:
+              - paragraph [ref=e190]: 貸ビル他
+              - paragraph [ref=e191]: 多気郡明和町山大淀
+              - paragraph [ref=e192]: 4,000万円
+              - time [ref=e193]: 更新日：2026.04.07
+        - group "3 / 14" [ref=e194]:
+          - link "貸ビル他 中勢地域 100万円 更新日：2026.04.07" [ref=e195] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-5/
+            - figure [ref=e196]:
+              - img "多気郡明和町山大淀おお" [ref=e197]
+            - generic [ref=e198]:
+              - paragraph [ref=e199]: 貸ビル他
+              - paragraph [ref=e200]: 中勢地域
+              - paragraph [ref=e201]: 100万円
+              - time [ref=e202]: 更新日：2026.04.07
+        - group "4 / 14" [ref=e203]:
+          - link "マンション 多気郡明和町山大淀 300,000万円 更新日：2026.04.07" [ref=e204] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-4/
+            - figure [ref=e205]:
+              - img "多気郡明和町山大淀えええ" [ref=e206]
+            - generic [ref=e207]:
+              - paragraph [ref=e208]: マンション
+              - paragraph [ref=e209]: 多気郡明和町山大淀
+              - paragraph [ref=e210]: 300,000万円
+              - time [ref=e211]: 更新日：2026.04.07
+        - group "5 / 14" [ref=e212]:
+          - generic [ref=e213]: new
+          - link "貸事務所 中勢地域 2,400万円 更新日：2026.04.07" [ref=e214] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-3/
+            - figure [ref=e215]:
+              - img "多気郡明和町山大淀うううう" [ref=e216]
+            - generic [ref=e217]:
+              - paragraph [ref=e218]: 貸事務所
+              - paragraph [ref=e219]: 中勢地域
+              - paragraph [ref=e220]: 2,400万円
+              - time [ref=e221]: 更新日：2026.04.07
+        - group "6 / 14" [ref=e222]:
+          - link "一戸建て 津市半田k 3,200万円 更新日：2026.03.03" [ref=e223] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e5%8d%8a%e7%94%b0-3/
+            - figure [ref=e224]:
+              - img "津市半田いいいい" [ref=e225]
+            - generic [ref=e226]:
+              - paragraph [ref=e227]: 一戸建て
+              - paragraph [ref=e228]: 津市半田k
+              - paragraph [ref=e229]: 3,200万円
+              - time [ref=e230]: 更新日：2026.03.03
+        - group "7 / 14" [ref=e231]:
+          - link "貸ビル他 中勢地域 4,000万円 更新日：2026.04.07" [ref=e232] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80%e3%81%a3%e3%81%a3%e3%81%a3m/
+            - figure [ref=e233]:
+              - img "多気郡明和町山大淀っっっm" [ref=e234]
+            - generic [ref=e235]:
+              - paragraph [ref=e236]: 貸ビル他
+              - paragraph [ref=e237]: 中勢地域
+              - paragraph [ref=e238]: 4,000万円
+              - time [ref=e239]: 更新日：2026.04.07
+        - group "8 / 14" [ref=e240]:
+          - link "貸店舗 中勢地域 4,600万円 更新日：2026.03.05" [ref=e241] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80%e3%81%84%e3%81%84%e3%81%84%e3%81%84/
+            - figure [ref=e242]:
+              - img "多気郡明和町山大淀いいいい" [ref=e243]
+            - generic [ref=e244]:
+              - paragraph [ref=e245]: 貸店舗
+              - paragraph [ref=e246]: 中勢地域
+              - paragraph [ref=e247]: 4,600万円
+              - time [ref=e248]: 更新日：2026.03.05
+        - group "9 / 14" [ref=e249]:
+          - generic [ref=e250]: 売却済み
+          - link "店舗 中勢地域 400万円 更新日：2026.03.07" [ref=e251] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e9%87%8e%e7%94%b0-2/
+            - figure [ref=e252]:
+              - img "津市野田" [ref=e253]
+            - generic [ref=e254]:
+              - paragraph [ref=e255]: 店舗
+              - paragraph [ref=e256]: 中勢地域
+              - paragraph [ref=e257]: 400万円
+              - time [ref=e258]: 更新日：2026.03.07
+        - group "10 / 14" [ref=e259]:
+          - link "ビル他 津市半田おお 2,000万円 更新日：2026.03.03" [ref=e260] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e5%8d%8a%e7%94%b0-2/
+            - figure [ref=e261]:
+              - img "津市半田雨" [ref=e262]
+            - generic [ref=e263]:
+              - paragraph [ref=e264]: ビル他
+              - paragraph [ref=e265]: 津市半田おお
+              - paragraph [ref=e266]: 2,000万円
+              - time [ref=e267]: 更新日：2026.03.03
+        - group "11 / 14" [ref=e268]:
+          - link "売土地 中勢地域 350万円 更新日：2026.03.08" [ref=e269] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-2/
+            - figure [ref=e270]:
+              - img "多気郡明和町山大淀いいい" [ref=e271]
+            - generic [ref=e272]:
+              - paragraph [ref=e273]: 売土地
+              - paragraph [ref=e274]: 中勢地域
+              - paragraph [ref=e275]: 350万円
+              - time [ref=e276]: 更新日：2026.03.08
+        - group "12 / 14" [ref=e277]:
+          - generic [ref=e278]: 売却済み
+          - link "マンションリフォーム 伊賀地域 111万円 更新日：2026.04.07" [ref=e279] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80/
+            - figure [ref=e280]:
+              - img "多気郡明和町山大淀ああああ" [ref=e281]
+            - generic [ref=e282]:
+              - paragraph [ref=e283]: マンションリフォーム
+              - paragraph [ref=e284]: 伊賀地域
+              - paragraph [ref=e285]: 111万円
+              - time [ref=e286]: 更新日：2026.04.07
+        - group "13 / 14" [ref=e287]:
+          - link "貸駐車場 津市半田あ 3,500万円 更新日：2026.04.07" [ref=e288] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e5%8d%8a%e7%94%b0/
+            - figure [ref=e289]:
+              - img "津市半田い" [ref=e290]
+            - generic [ref=e291]:
+              - paragraph [ref=e292]: 貸駐車場
+              - paragraph [ref=e293]: 津市半田あ
+              - paragraph [ref=e294]: 3,500万円
+              - time [ref=e295]: 更新日：2026.04.07
+        - group "14 / 14" [ref=e296]:
+          - link "倉庫工場 津市野田 320万円 更新日：2026.03.03" [ref=e297] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e6%b4%a5%e5%b8%82%e9%87%8e%e7%94%b0/
+            - figure [ref=e298]:
+              - img "津市野田っっっっm" [ref=e299]
+            - generic [ref=e300]:
+              - paragraph [ref=e301]: 倉庫工場
+              - paragraph [ref=e302]: 津市野田
+              - paragraph [ref=e303]: 320万円
+              - time [ref=e304]: 更新日：2026.03.03
+        - group "1 / 14" [ref=e305]:
+          - generic [ref=e306]: 売却済み
+          - link "貸ビル他 伊賀地域 50,000万円 更新日：2026.04.05" [ref=e307] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80%e3%81%82%e3%81%82%e3%81%82%e3%81%82/
+            - figure [ref=e308]:
+              - img "多気郡明和町山大淀ああああ" [ref=e309]
+            - generic [ref=e310]:
+              - paragraph [ref=e311]: 貸ビル他
+              - paragraph [ref=e312]: 伊賀地域
+              - paragraph [ref=e313]: 50,000万円
+              - time [ref=e314]: 更新日：2026.04.05
+        - group "2 / 14" [ref=e315]:
+          - link "貸ビル他 多気郡明和町山大淀 4,000万円 更新日：2026.04.07" [ref=e316] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80%e3%81%a3%e3%81%a3%e3%81%a3m-2/
+            - figure [ref=e317]:
+              - img "多気郡明和町山大淀っっっm" [ref=e318]
+            - generic [ref=e319]:
+              - paragraph [ref=e320]: 貸ビル他
+              - paragraph [ref=e321]: 多気郡明和町山大淀
+              - paragraph [ref=e322]: 4,000万円
+              - time [ref=e323]: 更新日：2026.04.07
+        - group "3 / 14" [ref=e324]:
+          - link "貸ビル他 中勢地域 100万円 更新日：2026.04.07" [ref=e325] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-5/
+            - figure [ref=e326]:
+              - img "多気郡明和町山大淀おお" [ref=e327]
+            - generic [ref=e328]:
+              - paragraph [ref=e329]: 貸ビル他
+              - paragraph [ref=e330]: 中勢地域
+              - paragraph [ref=e331]: 100万円
+              - time [ref=e332]: 更新日：2026.04.07
+        - group "4 / 14" [ref=e333]:
+          - link "マンション 多気郡明和町山大淀 300,000万円 更新日：2026.04.07" [ref=e334] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-4/
+            - figure [ref=e335]:
+              - img "多気郡明和町山大淀えええ" [ref=e336]
+            - generic [ref=e337]:
+              - paragraph [ref=e338]: マンション
+              - paragraph [ref=e339]: 多気郡明和町山大淀
+              - paragraph [ref=e340]: 300,000万円
+              - time [ref=e341]: 更新日：2026.04.07
+        - group "5 / 14" [ref=e342]:
+          - generic [ref=e343]: new
+          - link "貸事務所 中勢地域 2,400万円 更新日：2026.04.07" [ref=e344] [cursor=pointer]:
+            - /url: http://miesma.local/property/%e5%a4%9a%e6%b0%97%e9%83%a1%e6%98%8e%e5%92%8c%e7%94%ba%e5%b1%b1%e5%a4%a7%e6%b7%80-3/
+            - figure [ref=e345]:
+              - img "多気郡明和町山大淀うううう" [ref=e346]
+            - generic [ref=e347]:
+              - paragraph [ref=e348]: 貸事務所
+              - paragraph [ref=e349]: 中勢地域
+              - paragraph [ref=e350]: 2,400万円
+              - time [ref=e351]: 更新日：2026.04.07
+    - generic:
+      - generic:
+        - generic:
+          - heading [level=2]
+    - generic [ref=e354]:
+      - heading "こだわり条件から探す FEATURE SEARCH" [level=2] [ref=e355]:
+        - text: こだわり条件から探す
+        - generic [ref=e356]: FEATURE SEARCH
+      - list [ref=e357]:
+        - listitem [ref=e358]:
+          - link "4LDK以上" [ref=e359] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=4ldk
+        - listitem [ref=e360]:
+          - link "50坪以上" [ref=e361] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=50-tsubo
+        - listitem [ref=e362]:
+          - link "オートロック" [ref=e363] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=lock
+        - listitem [ref=e364]:
+          - link "オール電化" [ref=e365] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=electrification
+        - listitem [ref=e366]:
+          - link "オール電化" [ref=e367] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=all-electricity
+        - listitem [ref=e368]:
+          - link "オール電化住宅" [ref=e369] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=electric-home
+        - listitem [ref=e370]:
+          - link "バリアフリー" [ref=e371] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=barrier
+        - listitem [ref=e372]:
+          - link "ペット可" [ref=e373] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=pet
+        - listitem [ref=e374]:
+          - link "リフォーム済み" [ref=e375] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=renovated
+        - listitem [ref=e376]:
+          - link "上下水道完備" [ref=e377] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=water
+        - listitem [ref=e378]:
+          - link "二世帯住宅向き" [ref=e379] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=two-generation
+        - listitem [ref=e380]:
+          - link "南向き" [ref=e381] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=facing-south
+        - listitem [ref=e382]:
+          - link "南面バルコニー" [ref=e383] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=balcony
+        - listitem [ref=e384]:
+          - link "接道6ｍ以上" [ref=e385] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=contact-path
+        - listitem [ref=e386]:
+          - link "角部屋" [ref=e387] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=orner-oom
+        - listitem [ref=e388]:
+          - link "駅徒歩10分以内" [ref=e389] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=near-the-station
+        - listitem [ref=e390]:
+          - link "駐車場１台無料" [ref=e391] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=parking
+        - listitem [ref=e392]:
+          - link "駐車場2台可" [ref=e393] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=2-parking-spaces
+        - listitem [ref=e394]:
+          - link "高層階" [ref=e395] [cursor=pointer]:
+            - /url: http://miesma.local/property/?conditions=upper-floors
+    - generic [ref=e397]:
+      - heading "LINEで物件紹介を受け取る LINE" [level=2] [ref=e398]:
+        - text: LINEで物件紹介を受け取る
+        - generic [ref=e399]: LINE
+      - generic [ref=e400]:
+        - list [ref=e401]:
+          - listitem [ref=e402]:
+            - generic [ref=e403]: "1"
+            - figure [ref=e404]:
+              - img "スマホタップアイコン" [ref=e405]
+            - paragraph [ref=e406]:
+              - text: 友達追加でLINEから
+              - text: 物件お問い合わせできる。
+          - listitem [ref=e407]:
+            - generic [ref=e408]: "2"
+            - figure [ref=e409]:
+              - img "メールアイコン" [ref=e410]
+            - paragraph [ref=e411]:
+              - text: LINEで条件にマッチした
+              - text: 物件の情報を受け取れる。
+          - listitem [ref=e412]:
+            - generic [ref=e413]: "3"
+            - figure [ref=e414]:
+              - img "メッセージアイコン" [ref=e415]
+            - paragraph [ref=e416]:
+              - text: LINEでメッセージの
+              - text: やりとりができる。
+        - generic [ref=e417]:
+          - figure [ref=e418]:
+            - img "ラインQRコード" [ref=e419]
+          - paragraph [ref=e420]: スマホからQRコードを読み取ることで、簡単に友だちを追加することができます。
+    - generic [ref=e422]:
+      - generic [ref=e423]:
+        - heading "新着情報 NOTICE" [level=2] [ref=e424]:
+          - text: 新着情報
+          - generic [ref=e425]: NOTICE
+        - generic [ref=e427]:
+          - list [ref=e428]:
+            - listitem [ref=e429]:
+              - link "2026.03.11 入稿テスト②" [ref=e430] [cursor=pointer]:
+                - /url: http://miesma.local/%e5%85%a5%e7%a8%bf%e3%83%86%e3%82%b9%e3%83%88%e2%91%a1-4/
+                - time [ref=e431]: 2026.03.11
+                - paragraph [ref=e432]: 入稿テスト②
+            - listitem [ref=e433]:
+              - link "2026.03.11 入稿テスト②" [ref=e434] [cursor=pointer]:
+                - /url: http://miesma.local/%e5%85%a5%e7%a8%bf%e3%83%86%e3%82%b9%e3%83%88%e2%91%a1-3/
+                - time [ref=e435]: 2026.03.11
+                - paragraph [ref=e436]: 入稿テスト②
+            - listitem [ref=e437]:
+              - link "2026.03.11 入稿テスト②" [ref=e438] [cursor=pointer]:
+                - /url: http://miesma.local/%e5%85%a5%e7%a8%bf%e3%83%86%e3%82%b9%e3%83%88%e2%91%a1-2/
+                - time [ref=e439]: 2026.03.11
+                - paragraph [ref=e440]: 入稿テスト②
+          - link "お知らせ一覧" [ref=e442] [cursor=pointer]:
+            - /url: http://miesma.local/news/
+            - generic [ref=e443]: お知らせ一覧
+      - generic [ref=e444]:
+        - heading "コラム COLUMN" [level=2] [ref=e445]:
+          - text: コラム
+          - generic [ref=e446]: COLUMN
+        - generic [ref=e447]:
+          - list [ref=e448]:
+            - listitem [ref=e449]:
+              - link "入稿テスト① テストテストテストテストテストテスト" [ref=e450] [cursor=pointer]:
+                - /url: http://miesma.local/%e5%85%a5%e7%a8%bf%e3%83%86%e3%82%b9%e3%83%88%e2%91%a0-4/
+                - figure [ref=e451]:
+                  - img "入稿テスト①" [ref=e452]
+                - heading "入稿テスト①" [level=3] [ref=e453]
+                - paragraph [ref=e454]: テストテストテストテストテストテスト
+            - listitem [ref=e455]:
+              - link "入稿テスト① テストテストテストテストテストテスト" [ref=e456] [cursor=pointer]:
+                - /url: http://miesma.local/%e5%85%a5%e7%a8%bf%e3%83%86%e3%82%b9%e3%83%88%e2%91%a0-3/
+                - figure [ref=e457]:
+                  - img "入稿テスト①" [ref=e458]
+                - heading "入稿テスト①" [level=3] [ref=e459]
+                - paragraph [ref=e460]: テストテストテストテストテストテスト
+          - link "お知らせ一覧" [ref=e462] [cursor=pointer]:
+            - /url: http://miesma.local/blog_cat/
+            - generic [ref=e463]: お知らせ一覧
+    - text: ">"
+    - generic [ref=e465]:
+      - generic [ref=e466]:
+        - paragraph [ref=e467]: 朗報
+        - heading "個人売買でご不安な方" [level=2] [ref=e468]
+        - generic [ref=e469]: MERIT
+      - generic [ref=e470]:
+        - figure [ref=e471]:
+          - img "住宅模型" [ref=e472]
+        - generic [ref=e473]:
+          - paragraph [ref=e474]: 当サイトは、個人の大家さん・オーナー様も安心してご利用いただけるポータルサイトです。「個人での取引は手続きが難しそう…」「トラブルが心配」という方のために、安心のサポート体制をご用意しております。
+          - generic [ref=e475]:
+            - generic [ref=e476]: ＼安心のサポート体制／
+            - link "お問い合わせ" [ref=e477] [cursor=pointer]:
+              - /url: http://miesma.local/contact
+              - generic [ref=e478]: お問い合わせ
+    - generic [ref=e481]:
+      - generic [ref=e482]:
+        - generic [ref=e483]:
+          - img "MIESMA" [ref=e485]
+          - generic [ref=e486]:
+            - link "miesma.realestate@gmail.com" [ref=e488] [cursor=pointer]:
+              - /url: mailto:miesma.realestate@gmail.com
+            - paragraph [ref=e489]: (受付時間 9:00~17:00)
+        - navigation [ref=e490]:
+          - list [ref=e491]:
+            - listitem [ref=e492]:
+              - link "トップ" [ref=e493] [cursor=pointer]:
+                - /url: http://miesma.local/
+            - listitem [ref=e494]:
+              - link "物件種別で探す" [ref=e495] [cursor=pointer]:
+                - /url: http://miesma.local/propertysearch
+            - listitem [ref=e496]:
+              - link "地域で探す" [ref=e497] [cursor=pointer]:
+                - /url: http://miesma.local/area
+            - listitem [ref=e498]:
+              - link "購入・売却の流れ" [ref=e499] [cursor=pointer]:
+                - /url: http://miesma.local/flow
+            - listitem [ref=e500]:
+              - link "お知らせ" [ref=e501] [cursor=pointer]:
+                - /url: http://miesma.local/news
+            - listitem [ref=e502]:
+              - link "会社情報" [ref=e503] [cursor=pointer]:
+                - /url: http://miesma.local/company
+            - listitem [ref=e504]:
+              - link "お問い合わせ" [ref=e505] [cursor=pointer]:
+                - /url: http://miesma.local/contact
+      - generic [ref=e506]:
+        - list [ref=e508]:
+          - listitem [ref=e509]:
+            - link "プライバシーポリシー" [ref=e510] [cursor=pointer]:
+              - /url: http://miesma.local/privacy-policy
+          - listitem [ref=e511]:
+            - link "サイトポリシー" [ref=e512] [cursor=pointer]:
+              - /url: http://miesma.local/site-policy
+        - generic [ref=e513]:
+          - list [ref=e515]:
+            - listitem [ref=e516]:
+              - link "SNS" [ref=e517] [cursor=pointer]:
+                - /url: https://lin.ee/1Lm4cc64
+                - img "SNS" [ref=e518]
+            - listitem [ref=e519]:
+              - link "SNS" [ref=e520] [cursor=pointer]:
+                - /url: https://www.instagram.com/miesma2026/?hl=ja
+                - img "SNS" [ref=e521]
+          - paragraph [ref=e523]:
+            - text: 2026 mie-sma.com All rights reserved. Powered by
+            - link "ASAKURA Inc." [ref=e524] [cursor=pointer]:
+              - /url: https://asakura-mie.com/
+    - generic [ref=e526]:
+      - link "お問い合わせ" [ref=e528] [cursor=pointer]:
+        - /url: https://lin.ee/1Lm4cc64
+        - generic [ref=e530]: お問い合わせ
+      - link "最新情報" [ref=e532] [cursor=pointer]:
+        - /url: https://www.instagram.com/miesma2026/
+        - generic [ref=e534]: 最新情報
