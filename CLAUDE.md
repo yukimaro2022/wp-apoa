@@ -1,7 +1,12 @@
 # wp-apoa プロジェクト指針
 
 このファイルは Claude Code がセッション開始時に必ず読み込む規約です。
-コーディング詳細は `CODEING_RULES.md` を参照してください。
+
+**汎用コーディングルール（FLOCSS / rem() / レスポンシブ / セマンティック / webpヘルパー等）は以下を参照:**
+
+@~/.claude/CODEING_RULES.md
+
+このファイルには wp-apoa 固有のルール（ビルド構成・色・フォント・案件ワークフロー等）のみ記述します。
 
 ## アーキテクチャ・ビルド構成
 
@@ -54,7 +59,26 @@ CSS の見た目バグを調査するときは、この順で原因を探るこ�
 ## CSS の標準ルール
 
 - **`<img>` タグに直接 `height` を書かない**。親要素に高さを指定し、`img` は `width: 100%; height: 100%; object-fit: cover` などで親を満たす。
-- それ以外の SCSS 規約（FLOCSS、`rem()`、padding 方向、入れ子禁止など）は `CODEING_RULES.md` を参照。
+- それ以外の SCSS 規約（FLOCSS、`rem()`、padding 方向、入れ子禁止など）は `~/.claude/CODEING_RULES.md` を参照。
+
+## 案件固有の変数
+
+### 色指定（`src/scss/foundation/_variables.scss` と一致）
+```scss
+$black: #01050A;
+$text: #01050A;
+$white: #fff;
+$theme: #173156;
+$gray1: #D9D9D9;
+$gray2: #F1F1F1;
+```
+
+### フォント設定（必ず変数を使う）
+```scss
+$base-font-family: "Noto Sans JP", sans-serif;
+$second-font-family: 'Hurricane', serif;
+$third-font-family: "Shippori Mincho", serif;
+```
 
 ## 画像出力ルール（webp 配信）
 
@@ -75,7 +99,7 @@ CSS の見た目バグを調査するときは、この順で原因を探るこ�
 - 既存テンプレートの `<img>` 一括置換はしない（不具合リスク）。新規追加分のみヘルパーを使う
 - PC/SP で別画像を出し分けたい場合は別ヘルパー（未実装）が必要
 
-詳細は `CODEING_RULES.md` の「画像出力ルール」セクション参照。
+詳細は `~/.claude/CODEING_RULES.md` の「画像出力ルール」セクション参照。
 
 ## ACF など外部データに関わるとき
 

@@ -126,6 +126,11 @@
   position: relative;
   padding-left: rem(32);
   font-size: rem(20);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   &:before {
     content: "";

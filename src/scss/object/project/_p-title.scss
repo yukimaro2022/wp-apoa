@@ -41,6 +41,8 @@
   }
 
   &.--02 {
+    font-size: rem(30);
+
     &::before {
       content: "";
       position: absolute;

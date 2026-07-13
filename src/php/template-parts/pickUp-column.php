@@ -1,11 +1,11 @@
 <?php
-// カテゴリー「column」の記事を更新が新しい順で最大3件取得
+// 人気コラム: PV計測が未導入のため、暫定で公開が新しい順に3件取得。
+// PV計測導入後は meta_key（例: post_views_count）+ orderby=meta_value_num に切替予定。
 $column_args = array(
-    'post_type' => 'post',
-    'category_name' => 'column',
+    'post_type' => 'blog_cat',
     'posts_per_page' => 3,
     'ignore_sticky_posts' => true,
-    'orderby' => 'modified',
+    'orderby' => 'date',
     'order' => 'DESC',
 );
 $column_query = new WP_Query($column_args);
@@ -26,14 +26,14 @@ $column_query = new WP_Query($column_args);
                                         <?php
                                         if (has_post_thumbnail()) {
                                             $thumbnail_id = get_post_thumbnail_id();
-                                            $thumbnail_url = wp_get_attachment_image_src($thumbnail_id, 'medium');
+                                            $thumbnail_url = wp_get_attachment_image_src($thumbnail_id, 'large');
                                             if ($thumbnail_url) {
                                                 echo '<img src="' . esc_url($thumbnail_url[0]) . '" alt="' . esc_attr(get_the_title()) . '" width="' . esc_attr($thumbnail_url[1]) . '" height="' . esc_attr($thumbnail_url[2]) . '" loading="lazy" decoding="async">';
                                             } else {
-                                                the_post_thumbnail('medium', array('loading' => 'lazy', 'decoding' => 'async'));
+                                                the_post_thumbnail('large', array('loading' => 'lazy', 'decoding' => 'async'));
                                             }
                                         } else {
-                                            echo '<img src="' . esc_url(get_template_directory_uri()) . '/img/no-image.jpg" alt="' . esc_attr(get_the_title()) . '" loading="lazy" decoding="async">';
+                                            echo '<img src="' . esc_url(get_template_directory_uri()) . '/img/no-image.jpg" alt="' . esc_attr(get_the_title()) . '" width="800" height="600" loading="lazy" decoding="async">';
                                         }
                                         ?>
                                     </figure>

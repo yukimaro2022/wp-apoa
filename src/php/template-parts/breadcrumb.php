@@ -244,8 +244,14 @@ if (empty($breadcrumb_items)) {
             <?php foreach ($breadcrumb_items as $index => $item) : ?>
                 <li class="p-breadcrumb__item">
                     <?php if ($item['current']) : ?>
-                        <span class="p-breadcrumb__current" aria-current="page">
-                            <?php echo esc_html($item['name']); ?>
+                        <?php
+                        $current_name = $item['name'];
+                        $current_display = mb_strlen($current_name) > 10
+                            ? mb_substr($current_name, 0, 10) . '…'
+                            : $current_name;
+                        ?>
+                        <span class="p-breadcrumb__current" aria-current="page" title="<?php echo esc_attr($current_name); ?>">
+                            <?php echo esc_html($current_display); ?>
                         </span>
                     <?php else : ?>
                         <a href="<?php echo esc_url($item['url']); ?>" class="p-breadcrumb__link">

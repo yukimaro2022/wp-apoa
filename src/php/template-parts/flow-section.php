@@ -6,7 +6,7 @@
                 <li class="p-flow__item">
                     <span class="p-flow__number">1</span>
                     <figure>
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/Icon Container.png" alt="スマホタップアイコン" loading="lazy" decoding="async">
+                        <?php the_webp_image('icon/Icon-Container.png', 'スマホタップアイコン', ['width' => 116, 'height' => 122, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                     </figure>
                     <p class="p-flow__text">友達追加でLINEから<br>
                         物件お問い合わせできる。</p>
@@ -14,7 +14,7 @@
                 <li class="p-flow__item">
                     <span class="p-flow__number">2</span>
                     <figure>
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/Icon Container-1.png" alt="メールアイコン" loading="lazy" decoding="async">
+                        <?php the_webp_image('icon/Icon-Container-1.png', 'メールアイコン', ['width' => 122, 'height' => 122, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                     </figure>
                     <p class="p-flow__text">LINEで条件にマッチした<br>
                         物件の情報を受け取れる。</p>
@@ -22,7 +22,7 @@
                 <li class="p-flow__item">
                     <span class="p-flow__number">3</span>
                     <figure>
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/Icon Container-2.png" alt="メッセージアイコン" loading="lazy" decoding="async">
+                        <?php the_webp_image('icon/Icon-Container-2.png', 'メッセージアイコン', ['width' => 122, 'height' => 122, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                     </figure>
                     <p class="p-flow__text">LINEでメッセージの<br>
                         やりとりができる。</p>
@@ -30,7 +30,7 @@
             </ul>
             <div class="p-flow__qrcode u-pc">
                 <figure class="p-flow__figure">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/line-url.svg" alt="ラインQRコード" width="" height="" loading="lazy" decoding="async">
+                    <img src="<?php echo get_template_directory_uri(); ?>/img/line-url.svg" alt="ラインQRコード" width="150" height="151" loading="lazy" decoding="async">
                 </figure>
                 <p class="p-flow__qrcodeText">スマホからQRコードを読み取ることで、簡単に友だちを追加することができます。</p>
             </div>

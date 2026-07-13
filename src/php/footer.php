@@ -4,7 +4,7 @@
             <div class="p-footer__top">
                 <div class="p-footer__left">
                     <div class="p-footer__logo">
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/logo/logo.png" alt="MIESMA" width="200" height="50" loading="lazy" decoding="async">
+                        <?php the_webp_image('logo/logo.png', 'MIESMA', ['width' => 200, 'height' => 50, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                     </div>
                     <div class="p-footer__info">
                         <div class="p-footer__tel">
@@ -55,12 +55,12 @@
                         <ul class="p-sns__items">
                             <li class="p-sns__item">
                                 <a href="https://lin.ee/1Lm4cc64">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/img/icon/sns-icon2.png" alt="SNS" width="30" height="30" loading="lazy" decoding="async">
+                                    <?php the_webp_image('icon/sns-icon2.png', 'SNS', ['width' => 30, 'height' => 30, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                                 </a>
                             </li>
                             <li class="p-sns__item">
                                 <a href="https://www.instagram.com/miesma2026/?hl=ja">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/img/icon/sns-icon1.png" alt="SNS" width="30" height="30" loading="lazy" decoding="async">
+                                    <?php the_webp_image('icon/sns-icon1.png', 'SNS', ['width' => 30, 'height' => 30, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                                 </a>
                             </li>
                         </ul>
@@ -76,7 +76,7 @@
                         </div>
                     </div>
                     <div class="p-footer__copyRight">
-                        <p class="p-footer__copyRightText">2026 mie-sma.com All rights reserved. Powered by <a href="https://asakura-mie.com/" class="p-footer__copyRightLink">ASAKURA Inc.</a></p>
+                        <p class="p-footer__copyRightText">2026 miesma-realestate.com All rights reserved. Powered by <a href="https://asakura-mie.com/" class="p-footer__copyRightLink">ASAKURA Inc.</a></p>
                     </div>
                 </div>
             </div>

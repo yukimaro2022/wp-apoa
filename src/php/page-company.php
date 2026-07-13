@@ -33,7 +33,11 @@
                     </tr>
                     <tr>
                         <td class="p-company__table-label">TEL</td>
-                        <td class="p-company__table-value"><a href="tel:059-222-7776">059-228-8873</a></td>
+                        <td class="p-company__table-value"><a href="tel:059-222-7776">059-222-7776</a></td>
+                    </tr>
+                    <tr>
+                        <td class="p-company__table-label">宅地建物取引業免許番号</td>
+                        <td class="p-company__table-value">三重県知事第3032号</td>
                     </tr>
                     <!-- <tr>
                         <td class="p-company__table-label">事業内容</td>
@@ -53,7 +57,7 @@
             <h2 class="p-president__subTtl p-titleSub">代表者挨拶</h2>
             <div class="p-president__content">
                 <figure>
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/company.png" alt="代表者挨拶" width="340" height="340" loading="lazy" decoding="async">
+                    <?php the_webp_image('company.png', '代表者挨拶', ['width' => 340, 'height' => 340, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                 </figure>
                 <div class="p-president__textArea">
                     <p class="p-president__text">

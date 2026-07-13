@@ -344,13 +344,10 @@ jQuery(function($) {
         const slides = propertySwiperEl.querySelectorAll('.swiper-slide');
         const slideCount = slides.length;
 
-        // 最大5枚横並びで表示
-        const slidesPerView = Math.min(5, slideCount);
-
         propertySwiper = new Swiper(".js-property-swiper", {
-            slidesPerView: slidesPerView,
+            slidesPerView: 5,
             spaceBetween: 20,
-            loop: slideCount > slidesPerView,
+            loop: slideCount > 5,
             speed: 600,
             autoplay: slideCount > 1 ? {
                 delay: 4000,
@@ -367,11 +364,11 @@ jQuery(function($) {
                     spaceBetween: 10,
                 },
                 768: {
-                    slidesPerView: Math.min(3, slideCount),
+                    slidesPerView: 3,
                     spaceBetween: 15,
                 },
                 1024: {
-                    slidesPerView: Math.min(5, slideCount),
+                    slidesPerView: 5,
                     spaceBetween: 20,
                 },
             },
@@ -722,22 +719,21 @@ jQuery(function($) {
             const thumbsSwiper = new Swiper('.p-propertyGallery__thumbs', {
                 spaceBetween: 12,
                 slidesPerView: 3,
-                freeMode: false,
                 watchSlidesProgress: true,
                 direction: 'vertical',
-                allowTouchMove: false,
+                allowTouchMove: true,
                 breakpoints: {
                     320: {
                         direction: 'horizontal',
-                        slidesPerView: 4,
+                        slidesPerView: 3,
                         spaceBetween: 8,
                         allowTouchMove: true,
                     },
                     768: {
                         direction: 'vertical',
                         slidesPerView: 3,
-                        spaceBetween: 28,
-                        allowTouchMove: false,
+                        spaceBetween: 24,
+                        allowTouchMove: true,
                     }
                 }
             });
@@ -746,9 +742,10 @@ jQuery(function($) {
             const mainSwiper = new Swiper('.p-propertyGallery__main', {
                 spaceBetween: 10,
                 slidesPerView: 1,
+                loop: true,
                 navigation: {
-                    nextEl: '.p-propertyGallery__main .swiper-button-next',
-                    prevEl: '.p-propertyGallery__main .swiper-button-prev',
+                    nextEl: '.p-propertyGallery > .swiper-button-next',
+                    prevEl: '.p-propertyGallery > .swiper-button-prev',
                 },
                 thumbs: {
                     swiper: thumbsSwiper,
@@ -1187,9 +1184,6 @@ jQuery(function($) {
     });
 
 
-
-    // ページ読み込み時に実行
-    initSearchToggle();
 
     // 動的に追加された要素にも対応（必要に応じて）
     $(document).on('click', '.p-search__toggle-btn', function(e) {

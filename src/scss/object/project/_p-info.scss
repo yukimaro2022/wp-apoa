@@ -125,6 +125,15 @@
   font-weight: $bold;
 }
 
+.p-news__title {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .p-news__ttl {
   font-size: rem(16);
   line-height: 1.6;
@@ -198,6 +207,11 @@
   margin: 0;
   align-self: center;
   color: $white;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .p-column__text {

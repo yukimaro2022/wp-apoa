@@ -1,0 +1,10 @@
+# 依存パッケージ（検索・追跡から除外）
+node_modules/
+
+# OS / エディタ
+.DS_Store
+
+# Playwright MCP のログ・出力
+.playwright-mcp/
+
+# ビルド出力（wp-miesma は別リポ管理: dist-only push）

@@ -8,7 +8,7 @@
                 <h2 class="p-404__ttlSub">page not found</h2>
             </div>
             <figure>
-                <img src="<?php echo get_template_directory_uri(); ?>/img/character/character2.png" alt="404" width="30" height="3200" loading="lazy" decoding="async">
+                <?php the_webp_image('character/character2.png', '404', ['width' => 30, 'height' => 3200, 'loading' => 'lazy', 'decoding' => 'async']); ?>
             </figure>
         </div>
         <div class="p-404__textArea">

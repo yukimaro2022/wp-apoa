@@ -6,11 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- google font -->
+    <!-- Google Search Console -->
+    <meta name="google-site-verification" content="google-site-verification=lVFsIyfwBxszNXxpQ301VM7V2Sy1W7xlkuzMKAgrGz4" />
+    <!-- Google tag (gtag.js) - onload 後に遅延読み込みして初期描画を阻害しない -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-Q5813Z7Y5X');
+        window.addEventListener('load', function () {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q5813Z7Y5X';
+            document.head.appendChild(s);
+        });
+    </script>
+    <!-- google font (display=optional でフォント置換による CLS を完全防止) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+JP:wght@700&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&family=Shippori+Mincho:wght@400;500;700&display=optional" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&family=Shippori+Mincho:wght@400;500;700&display=optional" rel="stylesheet"></noscript>
     <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="<?php echo get_template_directory_uri(); ?>/favicon.ico">
+    <link rel="preload" as="style" href="<?php echo get_template_directory_uri(); ?>/css/style.css?ver=<?php echo date('ymdHis', filemtime(get_template_directory() . '/css/style.css')); ?>">
     <?php wp_head(); ?>
 </head>
 
@@ -19,27 +37,27 @@
     <header class="p-header">
         <div class="p-header__inner">
             <div class="p-header__left">
-                <p class="p-header__logoText">三重の<br class="u-sp">不動産情報サイト</p>
+                <p class="p-header__logoText u-pc">三重の<br class="u-sp">不動産情報サイト</p>
                 <a href="<?php echo home_url(); ?>" class="p-header__logo">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/logo/logo.png" alt="ロゴ" width="" height="" loading="lazy" decoding="async">
+                    <?php the_webp_image('logo/logo.png', 'ロゴ', ['width' => 346, 'height' => 104, 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async']); ?>
                 </a>
             </div>
             <div class="p-header__contactArea u-sp">
                 <ul class="p-header__contactList">
                     <li class="p-header__contactItem">
-                        <a href="<?php echo home_url('/contact'); ?>" class="p-header__contactLink">
+                        <a href="<?php echo home_url('/search'); ?>" class="p-header__contactLink">
                             <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-search-01.svg" alt="お問い合わせ" width="35" height="35" loading="lazy" decoding="async">
                         </a>
                     </li>
-                    <li class="p-header__contactItem">
+                    <!-- <li class="p-header__contactItem">
                         <a href="<?php echo home_url('/contact'); ?>" class="p-header__contactLink">
                             <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-tel.svg" alt="お問い合わせ" width="35" height="35" loading="lazy" decoding="async">
                         </a>
-                    </li>
+                    </li> -->
                 </ul>
             </div>
             <div class="p-header__center">
-                <p class="p-header__textInfo01">三重県全域の不動産情報を掲載中！</p>
+                <p class="p-header__textInfo01 u-pc">三重県全域の不動産情報を掲載中！</p>
                 <?php
                 $property_data = get_property_count_with_update();
                 $property_count = $property_data['formatted_count'];
@@ -113,30 +131,11 @@
                         <span class="drawer__toggle-icon">+</span>
                     </a>
                 </li>
-                <li class="drawer__item drawer__item--has-submenu">
-                    <a href="<?php echo home_url('/propertysearch'); ?>" class="drawer__link js-drawer-toggle">
+                <li class="drawer__item">
+                    <a href="<?php echo home_url('/propertysearch'); ?>" class="drawer__link">
                         <span>物件種別で探す</span>
-                        <span class="drawer__toggle-icon">-</span>
+                        <span class="drawer__toggle-icon">+</span>
                     </a>
-                    <ul class="drawer__submenu js-drawer-submenu js-show">
-                        <li class="drawer__subitem">
-                            <?php
-                            // pickup-propertyタームへのリンクを取得
-                            $pickup_term = get_term_by('slug', 'pickup-property', 'property_conditions');
-                            $pickup_url = $pickup_term && !is_wp_error($pickup_term) ? get_term_link($pickup_term) : home_url('/property/');
-                            ?>
-                            <a href="<?php echo esc_url($pickup_url); ?>" class="drawer__sublink">
-                                <span class="drawer__subicon">→</span>
-                                <span>おすすめ物件</span>
-                            </a>
-                        </li>
-                        <li class="drawer__subitem">
-                            <a href="<?php echo home_url('/search'); ?>" class="drawer__sublink">
-                                <span class="drawer__subicon">→</span>
-                                <span>条件から探す</span>
-                            </a>
-                        </li>
-                    </ul>
                 </li>
                 <li class="drawer__item">
                     <a href="<?php echo home_url('/area'); ?>" class="drawer__link">
@@ -165,7 +164,7 @@
             </ul>
             <div class="drawer__buttons">
                 <a href="<?php echo home_url('/contact'); ?>" class="drawer__btn drawer__btn--red">お問い合わせ</a>
-                <a href="<?php echo home_url('/new-property'); ?>" class="drawer__btn drawer__btn--blue">新着情報</a>
+                <a href="<?php echo home_url('/new-property'); ?>" class="drawer__btn drawer__btn--blue">新着物件</a>
             </div>
         </div>
     </div>

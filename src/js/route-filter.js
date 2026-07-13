@@ -301,6 +301,27 @@
                 handleSchoolRegionChange(tabContent);
             }
         });
+
+        handleScrollHash();
+    }
+
+    // front-page.phpからの遷移用: #js-scroll / #js-scroll-school を検知して
+    // スクロール（必要ならschoolタブ起動）後にURLからハッシュを除去する
+    function handleScrollHash() {
+        var hash = window.location.hash;
+        if (hash !== '#js-scroll' && hash !== '#js-scroll-school') return;
+
+        var target = document.getElementById('js-scroll');
+        if (!target) return;
+
+        if (hash === '#js-scroll-school') {
+            var schoolBtn = document.querySelector('.p-route__tab-btn[data-tab="school"]');
+            if (schoolBtn) schoolBtn.click();
+            target.scrollIntoView();
+        }
+        // #js-scrollはブラウザがネイティブにスクロール済みなのでハッシュ削除のみ
+
+        history.replaceState(null, '', location.pathname + location.search);
     }
 
     if (document.readyState === 'loading') {

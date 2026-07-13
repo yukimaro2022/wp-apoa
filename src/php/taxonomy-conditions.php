@@ -393,7 +393,7 @@
                                                     <p class="p-property__tag"><?php echo esc_html($type_name); ?></p>
                                                 <?php endif; ?>
                                                 <?php if ($area) : ?>
-                                                    <p class="p-property__text"><?php echo esc_html(mb_strimwidth($area, 0, 20, '...')); ?></p>
+                                                    <p class="p-property__text"><?php echo esc_html(mb_strlen($area) > 50 ? mb_substr($area, 0, 50) . '...' : $area); ?></p>
                                                 <?php endif; ?>
                                             </div>
                                             <?php if ($price) : ?>

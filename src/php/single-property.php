@@ -3,14 +3,16 @@
     <div class="p-single__inner">
         <?php get_template_part('template-parts/breadcrumb'); ?>
         <?php
-        // 投稿のland-categoryタクソノミーからカテゴリー名を取得してタイトルに反映
+        // 投稿のland-categoryタクソノミーからカテゴリー名を取得してタイトル・リードに反映
         $h1_land_categories = get_the_terms(get_the_ID(), 'land-category');
         $h1_category_name = '物件情報';
+        $lead_category_name = '物件';
         if ($h1_land_categories && !is_wp_error($h1_land_categories) && !empty($h1_land_categories)) {
-            $h1_category_name = $h1_land_categories[0]->name . 'を探す';
+            $lead_category_name = $h1_land_categories[0]->name;
+            $h1_category_name = $lead_category_name . 'を探す';
         }
         ?>
-        <h1 class="p-single__ttl p-title --03"><?php echo esc_html($h1_category_name); ?></h1>
+        <h1 class="p-single__ttl p-title --03">住宅情報</h1>
         <div class="p-single__container">
             <aside class="p-single__sidebar">
                 <?php get_template_part('template-parts/single-property-sidebar'); ?>
@@ -42,7 +44,7 @@
                         ?>
                             <span class="p-single__tag"><?php echo esc_html($land_category->name); ?></span>
                         <?php } ?>
-                        <h2 class="p-single__title"><?php the_title(); ?></h2>
+                        <h2 class="p-single__title"><?php echo esc_html(get_the_title()); ?></h2>
                     </div>
                     <div class="p-single__content --02">
                         <?php
@@ -153,7 +155,7 @@
                         // ACFフィールドから画像IDを取得
                         $image_ids = array();
                         if (function_exists('get_field')) {
-                            for ($i = 1; $i <= 4; $i++) {
+                            for ($i = 1; $i <= 6; $i++) {
                                 $field_name = 'property__img0' . $i;
                                 $image_value = get_field($field_name);
 
@@ -176,12 +178,9 @@
                                     }
                                 }
 
-                                // 画像IDが取得でき、画像が存在する場合のみ追加
-                                if ($image_id) {
-                                    // wp_attachment_is_imageでチェック（存在しない場合はfalseを返す）
-                                    if (wp_attachment_is_image($image_id)) {
-                                        $image_ids[] = $image_id;
-                                    }
+                                // 画像IDが取得でき、画像が存在する場合のみ追加（登録された枚数ぶん表示するため重複は許容）
+                                if ($image_id && wp_attachment_is_image($image_id)) {
+                                    $image_ids[] = $image_id;
                                 }
                             }
                         }
@@ -192,32 +191,35 @@
                                 <div class="p-propertyGallery__main swiper">
                                     <div class="swiper-wrapper">
                                         <?php
-                                        // 最初の3つだけ表示
-                                        $limited_image_ids = array_slice($image_ids, 0, 3);
-                                        foreach ($limited_image_ids as $image_id) :
+                                        foreach ($image_ids as $image_id) :
                                             $image_url = wp_get_attachment_image_url($image_id, 'large');
                                             $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', true);
                                             if (!$image_url) continue;
                                         ?>
                                             <div class="swiper-slide">
-                                                <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
+                                                <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" width="800" height="600" loading="lazy" decoding="async">
                                             </div>
                                         <?php endforeach; ?>
                                     </div>
-                                    <div class="swiper-button-next"></div>
-                                    <div class="swiper-button-prev"></div>
+                                </div>
+                                <div class="swiper-button-next" aria-label="次へ">
+                                    <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/swiper-arrow-next.svg'); ?>" alt="" width="16" height="29" loading="lazy" decoding="async">
+                                </div>
+                                <div class="swiper-button-prev" aria-label="前へ">
+                                    <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/swiper-arrow-next.svg'); ?>" alt="" width="16" height="29" loading="lazy" decoding="async">
                                 </div>
                                 <div class="p-propertyGallery__thumbs swiper">
                                     <div class="swiper-wrapper">
                                         <?php
-                                        // 最初の3つだけ表示
-                                        foreach ($limited_image_ids as $image_id) :
-                                            $thumb_url = wp_get_attachment_image_url($image_id, 'medium');
+                                        foreach ($image_ids as $image_id) :
+                                            $thumb_url = wp_get_attachment_image_url($image_id, 'medium')
+                                                ?: wp_get_attachment_image_url($image_id, 'large')
+                                                ?: wp_get_attachment_image_url($image_id, 'full');
                                             $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', true);
                                             if (!$thumb_url) continue;
                                         ?>
                                             <div class="swiper-slide">
-                                                <img src="<?php echo esc_url($thumb_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
+                                                <img src="<?php echo esc_url($thumb_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" width="400" height="300" loading="lazy" decoding="async">
                                             </div>
                                         <?php endforeach; ?>
                                     </div>
@@ -772,7 +774,8 @@
                             $rows = [
                                 '会社名' => get_post_meta($company_id, 'company_name', true),
                                 '所在地' => get_post_meta($company_id, 'company_address', true),
-                                '問い合わせ' => get_post_meta($company_id, 'company_contact', true),
+                                '電話番号' => get_post_meta($company_id, 'company_phone', true),
+                                'メールアドレス' => get_post_meta($company_id, 'company_contact', true),
                                 'ホームページ' => get_post_meta($company_id, 'company_website', true),
                                 '備考' => get_post_meta($company_id, 'company_remarks', true),
                             ];
@@ -834,26 +837,29 @@
                                                         <a href="<?php echo esc_url($value); ?>" target="_blank" rel="noopener">
                                                             <?php echo esc_html($value); ?>
                                                         </a>
-                                                    <?php elseif ($label === '問い合わせ'): ?>
+                                                    <?php elseif ($label === '電話番号'): ?>
+                                                        <?php $tel_href = preg_replace('/[^\d+]/', '', $value); ?>
+                                                        <?php if ($tel_href): ?>
+                                                            <a href="tel:<?php echo esc_attr($tel_href); ?>"><?php echo esc_html($value); ?></a>
+                                                        <?php else: ?>
+                                                            <?php echo esc_html($value); ?>
+                                                        <?php endif; ?>
+                                                    <?php elseif ($label === 'メールアドレス'): ?>
                                                         <?php
-                                                        $contact_value = esc_html($value);
-
-                                                        // 電話番号をリンク化
-                                                        $contact_value = preg_replace(
-                                                            '/(0\d{1,4}[-\s]?\d{1,4}[-\s]?\d{2,4})/',
-                                                            '<a href="tel:$1">$1</a>',
-                                                            $contact_value
-                                                        );
-
-                                                        // メールアドレス → お問い合わせフォームへ
-                                                        $contact_value = preg_replace(
-                                                            '/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/',
-                                                            '<a href="' . esc_url(home_url('/contact/?property_id=' . $property_id)) . '">$1</a>',
-                                                            $contact_value
-                                                        );
-
-                                                        echo nl2br($contact_value);
+                                                        // legacy: 電話等が混在するデータも救済するため、値の中からメールを抽出
+                                                        $trimmed = trim($value);
+                                                        $email = '';
+                                                        if (is_email($trimmed)) {
+                                                            $email = $trimmed;
+                                                        } elseif (preg_match('/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/', $trimmed, $m)) {
+                                                            $email = $m[0];
+                                                        }
                                                         ?>
+                                                        <?php if ($email): ?>
+                                                            <a href="<?php echo esc_url(home_url('/contact/?property_id=' . $property_id)); ?>"><?php echo esc_html($email); ?></a>
+                                                        <?php else: ?>
+                                                            <?php echo nl2br(esc_html($value)); ?>
+                                                        <?php endif; ?>
                                                     <?php else: ?>
                                                         <?php echo nl2br(esc_html($value)); ?>
                                                     <?php endif; ?>

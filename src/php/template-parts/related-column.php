@@ -21,7 +21,7 @@ $related_query = new WP_Query(array(
                                 <?php if (has_post_thumbnail()) : ?>
                                     <?php the_post_thumbnail('medium', array('loading' => 'lazy', 'decoding' => 'async')); ?>
                                 <?php else : ?>
-                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/img/no-image.jpg" alt="" loading="lazy" decoding="async">
+                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/img/no-image.jpg" alt="" width="400" height="300" loading="lazy" decoding="async">
                                 <?php endif; ?>
                             </figure>
                             <div class="p-relatedColumn__body">

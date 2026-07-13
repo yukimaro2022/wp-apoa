@@ -114,7 +114,7 @@
                             <figure class="p-card__img">
                                 <?php
                                 if (has_post_thumbnail()) {
-                                    the_post_thumbnail();
+                                    the_post_thumbnail('large', array('loading' => 'lazy', 'decoding' => 'async'));
                                 } else {
                                 ?>
                                     <img src="<?php echo esc_url(get_template_directory_uri()) ?>画像のパスを入れる" alt="">

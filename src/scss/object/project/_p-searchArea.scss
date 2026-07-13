@@ -62,81 +62,63 @@
 }
 
 .p-searchArea__item {
-  background-color: $white;
+  background: linear-gradient(to bottom, #fbfafa, #ecedee);
+  border: 1px solid #dadada;
   border-radius: rem(10);
-  min-width: rem(260);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  flex: 0 0 rem(260);
+  color: #333;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 
   @include mq("md") {
+    flex: 1;
     width: 100%;
   }
 
   &:hover {
-    background-color: $theme;
+    background: $theme;
+    border-color: $theme;
     color: $white;
   }
 
   .p-searchArea__link {
     text-align: center;
-    display: flex;
-    justify-content: center;
+    display: block;
     font-weight: $bold;
-    position: relative;
-    width: fit-content;
-    margin: auto;
-    padding: rem(24);
+    width: 100%;
+    padding-block: rem(16) rem(10);
+    padding-inline: rem(24);
     font-size: rem(18);
-    margin-left: rem(58);
     color: inherit;
     transition: color 0.3s ease;
+  }
 
-    @include mq("md") {
-      margin-left: auto;
-    }
+  .p-searchArea__linkText {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(10);
+  }
 
-    &.--01::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: rem(-25);
-      width: rem(28);
-      height: rem(36);
-      display: inline-block;
-      transform: translateY(-50%);
-      background-image: url(../img/icon/icon1.svg);
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center center;
-    }
+  .p-searchArea__link.--01 .p-searchArea__linkText::before,
+  .p-searchArea__link.--02 .p-searchArea__linkText::before,
+  .p-searchArea__link.--03 .p-searchArea__linkText::before {
+    content: "";
+    flex-shrink: 0;
+    width: rem(30);
+    height: rem(30);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+  }
 
-    &.--02::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: rem(-25);
-      width: rem(28);
-      height: rem(36);
-      display: inline-block;
-      transform: translateY(-50%);
-      background-image: url(../img/icon/icon2.svg);
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center center;
-    }
+  .p-searchArea__link.--01 .p-searchArea__linkText::before {
+    background-image: url(../img/icon/icon1.svg);
+  }
 
-    &.--03::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: rem(-25);
-      width: rem(28);
-      height: rem(36);
-      display: inline-block;
-      transform: translateY(-50%);
-      background-image: url(../img/icon/icon3.svg);
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center center;
-    }
+  .p-searchArea__link.--02 .p-searchArea__linkText::before {
+    background-image: url(../img/icon/icon2.svg);
+  }
+
+  .p-searchArea__link.--03 .p-searchArea__linkText::before {
+    background-image: url(../img/icon/icon3.svg);
   }
 }

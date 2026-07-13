@@ -12,7 +12,7 @@
                                 <?php if (has_post_thumbnail()) : ?>
                                     <?php the_post_thumbnail('medium', array('loading' => 'lazy', 'decoding' => 'async')); ?>
                                 <?php else : ?>
-                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/img/no-image.jpg" alt="" loading="lazy" decoding="async">
+                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/img/no-image.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
                                 <?php endif; ?>
                             </figure>
                             <div class="p-news__container">
@@ -28,20 +28,40 @@
                 </li>
             <?php endif; ?>
         </ul>
-        <?php if (function_exists('wp_pagenavi')) : ?>
-            <div class="p-news__pagination">
-                <?php wp_pagenavi(); ?>
-            </div>
-        <?php else : ?>
-            <div class="p-news__pagination">
-                <?php
-                the_posts_pagination(array(
-                    'mid_size' => 2,
-                    'prev_text' => '&laquo; 前へ',
-                    'next_text' => '次へ &raquo;',
-                ));
-                ?>
-            </div>
+        <?php
+        global $wp_query;
+        $paged = max(1, (int) get_query_var('paged'));
+        $max_pages = (int) $wp_query->max_num_pages;
+        ?>
+        <?php if ($max_pages > 1) : ?>
+            <nav class="p-news__pagination" aria-label="<?php esc_attr_e('ページネーション', 'wp-apoa'); ?>">
+                <ul class="p-news__paginationList">
+                    <?php
+                    $page_links = paginate_links(array(
+                        'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+                        'format'    => '?paged=%#%',
+                        'current'   => $paged,
+                        'total'     => $max_pages,
+                        'mid_size'  => 1,
+                        'end_size'  => 1,
+                        'prev_next' => true,
+                        'prev_text' => '&lsaquo;',
+                        'next_text' => '&rsaquo;',
+                        'type'      => 'array',
+                    ));
+
+                    if (!empty($page_links) && is_array($page_links)) :
+                        foreach ($page_links as $link) :
+                    ?>
+                            <li class="p-news__paginationItem">
+                                <?php echo wp_kses_post($link); ?>
+                            </li>
+                    <?php
+                        endforeach;
+                    endif;
+                    ?>
+                </ul>
+            </nav>
         <?php endif; ?>
         <?php wp_reset_postdata(); ?>
     </div>

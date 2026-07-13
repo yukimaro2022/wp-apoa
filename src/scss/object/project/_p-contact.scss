@@ -138,7 +138,7 @@
 .p-contact__left-ttl,
 .p-contact__right-ttl {
   padding-left: rem(0) !important;
-  margin-top: rem(15);
+  align-self: center;
 }
 
 .p-contact__right-ttl {
@@ -162,7 +162,7 @@
     &::after {
       content: '';
       position: absolute;
-      top: rem(8);
+      top: rem(4);
       left: 0;
       width: rem(20);
       height: rem(20);

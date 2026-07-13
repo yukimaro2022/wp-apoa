@@ -1,0 +1,27 @@
+@use "foundation"as *;
+
+// リセットCSS（_reset.scss の list-style: none）で消えるため、
+// コアのリストブロック（.wp-block-list）はマーカーを復元する
+ul.wp-block-list,
+ul.p-list {
+  list-style: disc;
+  padding-left: rem(24);
+  margin-bottom: rem(24);
+}
+
+ol.wp-block-list {
+  list-style: decimal;
+  padding-left: rem(24);
+  margin-bottom: rem(24);
+}
+
+.wp-block-list li,
+.p-list li {
+  margin-bottom: rem(8);
+  line-height: 1.8;
+}
+
+.wp-block-list li:last-child,
+.p-list li:last-child {
+  margin-bottom: 0;
+}

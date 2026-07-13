@@ -96,35 +96,35 @@ Template Name: top
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'land-for-sale', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red03.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red03.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'store', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red04.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red04.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'office', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red05.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red05.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'bill-et-al', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red06.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red06.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'factory', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red07.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-red07.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
@@ -268,10 +268,10 @@ Template Name: top
                                     </div>
                                     <div class="p-card__swiper-buttons">
                                         <button class="p-card__swiper-button-prev" type="button" aria-label="前へ">
-                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-but-left.svg'); ?>" alt="前へ" width="24" height="24">
+                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-but-left.svg'); ?>" alt="前へ" width="24" height="24" loading="lazy" decoding="async">
                                         </button>
                                         <button class="p-card__swiper-button-next" type="button" aria-label="次へ">
-                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-but-right.svg'); ?>" alt="次へ" width="24" height="24">
+                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-but-right.svg'); ?>" alt="次へ" width="24" height="24" loading="lazy" decoding="async">
                                         </button>
                                     </div>
                                 </div>
@@ -287,49 +287,49 @@ Template Name: top
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'rental', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black01.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black01.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'rental-store', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black02.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black02.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'rental-office', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-balck03.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-balck03.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'leased-land', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black04.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black04.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'rental-parking-lot', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black05.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black05.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'rental-warehouse', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black06.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black06.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
                             <li class="p-card__item">
                                 <a href="<?php echo esc_url(add_query_arg('land-category', 'rental-building', get_post_type_archive_link('property'))); ?>" class="p-card__link">
                                     <figure>
-                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black07.svg" alt=" アイコン" width="60" height="40" loading=" lazy" decoding="async">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/icon/icon-black07.svg" alt=" アイコン" width="60" height="40" loading="lazy" decoding="async">
                                     </figure>
                                 </a>
                             </li>
@@ -408,10 +408,10 @@ Template Name: top
                                     </div>
                                     <div class="p-card__swiper-buttons">
                                         <button class="p-card__swiper-button-prev p-card__swiper-button-prev--rental --02" type="button" aria-label="前へ">
-                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-btn-prev-black.svg'); ?>" alt="前へ" width="24" height="24">
+                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-btn-prev-black.svg'); ?>" alt="前へ" width="24" height="24" loading="lazy" decoding="async">
                                         </button>
                                         <button class="p-card__swiper-button-next p-card__swiper-button-next--rental --02" type="button" aria-label="次へ">
-                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-btn-next-black.svg'); ?>" alt="次へ" width="24" height="24">
+                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/icon/icon-btn-next-black.svg'); ?>" alt="次へ" width="24" height="24" loading="lazy" decoding="async">
                                         </button>
                                     </div>
                                 </div>
@@ -434,16 +434,15 @@ Template Name: top
                     <li class="p-searchArea__item">
                         <?php
                         // 固定ページのスラッグ「area」を取得
-                        $area_page = get_page_by_path('propertysearch');
+                        $area_page = get_page_by_path('area');
                         if ($area_page) {
-                            $area_page_url = get_permalink($area_page->ID);
-                            $area_link = add_query_arg('land-category', 'store', $area_page_url);
+                            $area_link = get_permalink($area_page->ID);
                         } else {
                             $area_link = home_url('/area/');
                         }
                         ?>
                         <a href="<?php echo esc_url($area_link); ?>" class="p-searchArea__link --01">
-                            エリアから探す
+                            <span class="p-searchArea__linkText">エリアから探す</span>
                         </a>
                     </li>
                     <li class="p-searchArea__item">
@@ -451,31 +450,31 @@ Template Name: top
                         // 固定ページのスラッグ「area」を取得
                         $area_page = get_page_by_path('area');
                         if ($area_page) {
-                            $area_page_url = get_permalink($area_page->ID);
-                            $area_link = add_query_arg('land-category', 'store', $area_page_url);
+                            $area_link = get_permalink($area_page->ID);
                         } else {
                             $area_link = home_url('/area/');
                         }
-                        // #js-scrollアンカーを追加
+                        // #js-scrollアンカー（route.phpの「路線で探す」セクション）を追加
                         $area_link = $area_link . '#js-scroll';
                         ?>
                         <a href="<?php echo esc_url($area_link); ?>" class="p-searchArea__link --02">
-                            沿線・駅から探す
+                            <span class="p-searchArea__linkText">沿線・駅から探す</span>
                         </a>
                     </li>
                     <li class="p-searchArea__item">
                         <?php
-                        // 固定ページのスラッグ「search」を取得
+                        // 固定ページのスラッグ「area」を取得し、route.phpの小学校区タブへ
                         $propertysearch_page = get_page_by_path('area');
                         if ($propertysearch_page) {
-                            $propertysearch_page_url = get_permalink($propertysearch_page->ID);
-                            $propertysearch_link = add_query_arg('land-category', 'store', $propertysearch_page_url);
+                            $propertysearch_link = get_permalink($propertysearch_page->ID);
                         } else {
-                            $propertysearch_link = home_url('/search/');
+                            $propertysearch_link = home_url('/area/');
                         }
+                        // #js-scroll-school: route-filter.jsがschoolタブを起動しスクロールする
+                        $propertysearch_link = $propertysearch_link . '#js-scroll-school';
                         ?>
                         <a href="<?php echo esc_url($propertysearch_link); ?>" class="p-searchArea__link --03">
-                            地図から探す
+                            <span class="p-searchArea__linkText">小学校区で探す</span>
                         </a>
                     </li>
                 </ul>
@@ -540,6 +539,7 @@ Template Name: top
                             $property_query = new WP_Query($args);
 
                             if ($property_query->have_posts()) :
+                                $property_slide_index = 0;
                                 while ($property_query->have_posts()) : $property_query->the_post();
                                     // ACFフィールドを取得
                                     $area = get_field('field-area');
@@ -548,8 +548,12 @@ Template Name: top
                                     // アイキャッチ画像を取得
                                     $thumbnail_id = get_post_thumbnail_id();
                                     $thumbnail_url = '';
+                                    $thumbnail_srcset = '';
+                                    $thumbnail_sizes = '';
                                     if ($thumbnail_id) {
                                         $thumbnail_url = wp_get_attachment_image_url($thumbnail_id, 'medium');
+                                        $thumbnail_srcset = wp_get_attachment_image_srcset($thumbnail_id, 'medium');
+                                        $thumbnail_sizes = wp_get_attachment_image_sizes($thumbnail_id, 'medium');
                                     } else {
                                         $thumbnail_url = get_template_directory_uri() . '/img/ts-img1.jpg'; // デフォルト画像
                                     }
@@ -587,13 +591,19 @@ Template Name: top
                                         <?php endif; ?>
                                         <a href="<?php the_permalink(); ?>">
                                             <figure>
-                                                <img src="<?php echo esc_url($thumbnail_url); ?>" alt="<?php the_title(); ?>" width="300" height="200" loading="lazy" decoding="async">
+                                                <?php
+                                                $is_first_property_slide = ($property_slide_index === 0);
+                                                $slide_loading = $is_first_property_slide ? 'eager' : 'lazy';
+                                                $slide_fetchpriority = $is_first_property_slide ? ' fetchpriority="high"' : '';
+                                                ?>
+                                                <img src="<?php echo esc_url($thumbnail_url); ?>"<?php if ($thumbnail_srcset) : ?> srcset="<?php echo esc_attr($thumbnail_srcset); ?>" sizes="<?php echo esc_attr($thumbnail_sizes); ?>"<?php endif; ?> alt="<?php the_title(); ?>" width="300" height="200" loading="<?php echo $slide_loading; ?>"<?php echo $slide_fetchpriority; ?> decoding="async">
+                                                <?php $property_slide_index++; ?>
                                             </figure>
                                             <div class="p-property__body">
                                                 <?php if ($type_name) : ?>
                                                     <p class="p-property__tag"><?php echo esc_html($type_name); ?></p>
                                                     <?php if ($area) : ?>
-                                                        <p class="p-property__text"><?php echo esc_html($area); ?></p>
+                                                        <p class="p-property__text"><?php echo esc_html(mb_strlen($area) > 50 ? mb_substr($area, 0, 50) . '...' : $area); ?></p>
                                                     <?php endif; ?>
                                                 <?php endif; ?>
                                                 <?php if ($price) : ?>
@@ -710,10 +720,9 @@ Template Name: top
                 <div class="p-info__wrapper p-column">
                     <ul class="p-column__items">
                         <?php
-                        // デフォルトの投稿（post）のカテゴリースラッグ「column」を2件取得
+                        // カスタム投稿「blog_cat」を2件取得
                         $blog_args = array(
-                            'post_type' => 'post',
-                            'category_name' => 'column',
+                            'post_type' => 'blog_cat',
                             'posts_per_page' => 2,
                             'orderby' => 'date',
                             'order' => 'DESC',
@@ -765,7 +774,7 @@ Template Name: top
                     </ul>
                     <div class="p-info__btn p-btn --red">
                         <a href="<?php echo esc_url(get_post_type_archive_link('blog_cat')); ?>" class="p-btn__link">
-                            <span>お知らせ一覧</span>
+                            <span>コラム一覧</span>
                         </a>
                     </div>
                 </div>
@@ -783,7 +792,7 @@ Template Name: top
                     <li class="p-introduce__item">
                         <span class="p-introduce__label">MERIT 01</span>
                         <figure>
-                            <img src="<?php echo get_template_directory_uri(); ?>/img/top-img1.png" alt="住宅模型" width="300" height="200" loading="lazy" decoding="async">
+                            <?php the_webp_image('top-img1.png', '住宅模型', ['width' => 300, 'height' => 200, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                         </figure>
                         <div class="p-introduce__body">
                             <h4 class="p-introduce__ttlA4">業界の常識を覆すメリット</h4>
@@ -793,7 +802,7 @@ Template Name: top
                     <li class="p-introduce__item">
                         <span class="p-introduce__label">MERIT 02</span>
                         <figure>
-                            <img src="<?php echo get_template_directory_uri(); ?>/img/top-img2.png" alt="セミナー" width="300" height="200" loading="lazy" decoding="async">
+                            <?php the_webp_image('top-img2.png', 'セミナー', ['width' => 300, 'height' => 200, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                         </figure>
                         <div class="p-introduce__body">
                             <h4 class="p-introduce__ttlA4">会員限定イベント・セミナー招待</h4>
@@ -803,7 +812,7 @@ Template Name: top
                     <li class="p-introduce__item">
                         <span class="p-introduce__label">MERIT 03</span>
                         <figure>
-                            <img src="<?php echo get_template_directory_uri(); ?>/img/top-img3.png" alt="メールで確認" width="300" height="200" loading="lazy" decoding="async">
+                            <?php the_webp_image('top-img3.png', 'メールで確認', ['width' => 300, 'height' => 200, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                         </figure>
                         <div class="p-introduce__body">
                             <h4 class="p-introduce__ttlA4">新規物件情報をメールで配信</h4>
@@ -813,7 +822,7 @@ Template Name: top
                     <li class="p-introduce__item">
                         <span class="p-introduce__label">MERIT 04</span>
                         <figure>
-                            <img src="<?php echo get_template_directory_uri(); ?>/img/top-img4.png" alt="通知機能" width="300" height="200" loading="lazy" decoding="async">
+                            <?php the_webp_image('top-img4.png', '通知機能', ['width' => 300, 'height' => 200, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                         </figure>
                         <div class="p-introduce__body">
                             <h4 class="p-introduce__ttlA4">お気に入り・検索条件保存マッチング通知機能</h4>

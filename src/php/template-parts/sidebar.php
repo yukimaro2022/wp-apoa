@@ -3,13 +3,27 @@
         <h2 class="p-sidebar__ttl p-titleSide">人気のブログ</h2>
         <ul class="p-sidebar__items">
             <?php
+            // PV数（post_views_count）で並び替え。未集計の場合は最新投稿にフォールバック
             $recommended_query = new WP_Query(array(
                 'post_type' => 'post',
                 'posts_per_page' => 3,
-                'orderby' => 'date',
-                'order' => 'DESC',
+                'meta_key' => 'post_views_count',
+                'orderby' => array(
+                    'meta_value_num' => 'DESC',
+                    'date' => 'DESC',
+                ),
                 'post__not_in' => array(get_the_ID())
             ));
+            if (!$recommended_query->have_posts()) {
+                wp_reset_postdata();
+                $recommended_query = new WP_Query(array(
+                    'post_type' => 'post',
+                    'posts_per_page' => 3,
+                    'orderby' => 'date',
+                    'order' => 'DESC',
+                    'post__not_in' => array(get_the_ID())
+                ));
+            }
             ?>
             <?php if ($recommended_query->have_posts()) : ?>
                 <?php while ($recommended_query->have_posts()) : $recommended_query->the_post(); ?>
@@ -19,7 +33,7 @@
                                 <?php if (has_post_thumbnail()) : ?>
                                     <?php the_post_thumbnail('medium', array('loading' => 'lazy', 'decoding' => 'async')); ?>
                                 <?php else : ?>
-                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/img/no-image.jpg" alt="" loading="lazy" decoding="async">
+                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/img/no-image.jpg" alt="" width="300" height="300" loading="lazy" decoding="async">
                                 <?php endif; ?>
                             </figure>
                             <div class="p-sidebar__itemBody">

@@ -111,7 +111,7 @@
                                             <img src="<?php echo esc_url($thumbnail_url); ?>" alt="<?php the_title_attribute(); ?>" width="100%" height="100%" loading="lazy" decoding="async">
                                         </figure>
                                         <?php if ($rent) : ?>
-                                            <span class="p-card02__price">価格<br>￥<?php echo esc_html(number_format($rent)); ?></span>
+                                            <span class="p-card02__price">価格<br><?php echo esc_html(number_format($rent)); ?><br>万円</span>
                                         <?php endif; ?>
                                     </div>
                                     <div class="p-card02__box">

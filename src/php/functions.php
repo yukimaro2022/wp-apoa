@@ -1,5 +1,8 @@
 <?php
 
+// SEO / head meta（設計書: MIESMA_head要素設計.md）
+require_once get_template_directory() . '/inc/seo.php';
+
 
 function my_setup()
 {
@@ -23,17 +26,35 @@ function my_script_init()
 {
 
 	wp_deregister_script('jquery');
-	wp_enqueue_script('jquery', '//cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js', "", "1.0.1");
+	wp_enqueue_script('jquery', get_template_directory_uri() . '/js/jquery-3.6.0.min.js', "", "3.6.0", true);
 	wp_enqueue_style('swiper', get_template_directory_uri() . '/css/swiper-bundle.min.css', array(), '1.0.1', 'all');
 	wp_enqueue_style('my', get_template_directory_uri() . '/css/style.css', array(), date("ymdHis", filemtime(get_stylesheet_directory() . '/css/style.css')), 'all');
 	wp_enqueue_script('swiper', get_template_directory_uri() . '/js/swiper-bundle.min.js', array('jquery'), '1.0.1', true);
-	wp_enqueue_script('gsap', '//cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js', "", "1.0.1");
-	wp_enqueue_script('scrollTrigger', '//cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js', "", "1.0.1");
+	wp_enqueue_script('gsap', '//cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js', "", "1.0.1", true);
+	wp_enqueue_script('scrollTrigger', '//cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js', array('gsap'), "1.0.1", true);
 	wp_enqueue_script('my', get_template_directory_uri() . '/js/script.js', array('jquery'), '1.0.1', true);
 	// 路線フィルター用のJS
 	wp_enqueue_script('route-filter', get_template_directory_uri() . '/js/route-filter.js', array(), '1.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'my_script_init');
+
+/**
+ * WordPress 標準の不要な head 出力を抑止して FCP/LCP を改善する。
+ * - 絵文字スクリプト/CSS
+ * - ブロックエディタのフロント用 CSS（クラシックテーマで未使用）
+ */
+add_action('init', function () {
+	remove_action('wp_head', 'print_emoji_detection_script', 7);
+	remove_action('wp_print_styles', 'print_emoji_styles');
+	remove_action('admin_print_scripts', 'print_emoji_detection_script');
+	remove_action('admin_print_styles', 'print_emoji_styles');
+});
+add_action('wp_enqueue_scripts', function () {
+	wp_dequeue_style('wp-block-library');
+	wp_dequeue_style('wp-block-library-theme');
+	wp_dequeue_style('global-styles');
+	wp_dequeue_style('classic-theme-styles');
+}, 100);
 
 
 // Contact Form 7の自動pタグ無効
@@ -46,10 +67,22 @@ add_action('wp_enqueue_scripts', 'my_script_init');
 //トップページへのリダイレクト
 function redirect_404_to_homepage()
 {
-	if (is_404()) {
-		wp_redirect(home_url(), 301);
-		exit;
+	if (!is_404()) {
+		return;
 	}
+
+	// プレビュー（?preview=true&preview_id=...）はリダイレクトしない
+	if (!empty($_GET['preview']) || !empty($_GET['preview_id']) || !empty($_GET['preview_nonce'])) {
+		return;
+	}
+
+	// ログイン中ユーザー（編集者・管理者など）もリダイレクトしない
+	if (is_user_logged_in()) {
+		return;
+	}
+
+	wp_redirect(home_url(), 301);
+	exit;
 }
 add_action('template_redirect', 'redirect_404_to_homepage');
 
@@ -73,12 +106,163 @@ add_filter('body_class', 'browser_body_class');
 function archive_posts_per_page($query)
 {
 	if (!is_admin() && $query->is_main_query()) {
-		if ($query->is_home() || $query->is_category()) {
+		if ($query->is_home() || $query->is_category() || $query->is_post_type_archive('blog_cat')) {
 			$query->set('posts_per_page', 9);
 		}
 	}
 }
 add_action('pre_get_posts', 'archive_posts_per_page');
+
+
+// 管理画面の「投稿」を「新着情報」にリネーム
+function rename_post_menu_label()
+{
+	global $menu, $submenu;
+	if (isset($menu[5][0])) {
+		$menu[5][0] = '新着情報';
+	}
+	if (isset($submenu['edit.php'])) {
+		$submenu['edit.php'][5][0]  = '新着情報一覧';
+		$submenu['edit.php'][10][0] = '新着情報を追加';
+	}
+}
+add_action('admin_menu', 'rename_post_menu_label');
+
+function rename_post_object_labels($labels)
+{
+	$labels->name               = '新着情報';
+	$labels->singular_name      = '新着情報';
+	$labels->add_new            = '新規追加';
+	$labels->add_new_item       = '新着情報を追加';
+	$labels->edit_item          = '新着情報を編集';
+	$labels->new_item           = '新しい新着情報';
+	$labels->view_item          = '新着情報を表示';
+	$labels->view_items         = '新着情報を表示';
+	$labels->search_items       = '新着情報を検索';
+	$labels->not_found          = '新着情報が見つかりませんでした';
+	$labels->not_found_in_trash = 'ゴミ箱に新着情報はありません';
+	$labels->all_items          = '新着情報一覧';
+	$labels->menu_name          = '新着情報';
+	$labels->name_admin_bar     = '新着情報';
+	return $labels;
+}
+add_filter('post_type_labels_post', 'rename_post_object_labels');
+
+
+// デフォルト投稿(新着情報)の個別URLを /news/{slug}/ に変更
+function apoa_news_rewrite_rules()
+{
+	add_rewrite_rule('^news/page/?([0-9]{1,})/?$', 'index.php?paged=$matches[1]', 'top');
+	add_rewrite_rule('^news/([^/]+)/?$', 'index.php?name=$matches[1]&post_type=post', 'top');
+}
+add_action('init', 'apoa_news_rewrite_rules');
+
+function apoa_news_post_link($url, $post, $leavename = false)
+{
+	if ($post->post_type === 'post') {
+		// $leavename = true の時は %postname% を残す（管理画面のスラッグ編集UIで使われる）
+		$slug = $leavename ? '%postname%' : $post->post_name;
+		return home_url('/news/' . $slug . '/');
+	}
+	return $url;
+}
+add_filter('post_link', 'apoa_news_post_link', 10, 3);
+
+// WP 標準のスラッグ編集UIを強制表示する
+// 1) slugdiv メタボックスをすべてのユーザーに対して常時表示（Screen Options で隠されていても表示）
+add_filter('hidden_meta_boxes', function ($hidden, $screen, $use_defaults) {
+	if (!empty($screen->post_type) && in_array($screen->post_type, ['post', 'page'], true)) {
+		$hidden = array_values(array_diff((array) $hidden, ['slugdiv']));
+	}
+	return $hidden;
+}, 10, 3);
+
+// 2) ユーザーの hidden_meta_boxes 設定からも slugdiv を取り除く（永続化）
+add_action('admin_init', function () {
+	if (!is_admin()) return;
+	$user = wp_get_current_user();
+	if (!$user || !$user->ID) return;
+	foreach (['post', 'page'] as $pt) {
+		$key = 'metaboxhidden_' . $pt;
+		$hidden = get_user_option($key, $user->ID);
+		if (is_array($hidden) && in_array('slugdiv', $hidden, true)) {
+			$hidden = array_values(array_diff($hidden, ['slugdiv']));
+			update_user_option($user->ID, $key, $hidden, true);
+		}
+	}
+});
+
+// プレビューURLは ?p=ID 形式に強制（pretty permalink リライトだとドラフトがクエリでヒットしない）
+add_filter('preview_post_link', function ($preview_link, $post) {
+	if ($post->post_type !== 'post') {
+		return $preview_link;
+	}
+
+	$query = ['p' => $post->ID];
+
+	$parsed = wp_parse_url($preview_link);
+	if (!empty($parsed['query'])) {
+		$existing = [];
+		parse_str($parsed['query'], $existing);
+		$query = array_merge($query, $existing);
+	}
+
+	return add_query_arg($query, home_url('/'));
+}, 10, 2);
+
+// プレビューリクエスト時にメインクエリへドラフト等の post_status を許可
+// （/news/{slug}/?preview=true や Gutenberg の iframe プレビューでもドラフトを表示できるようにする）
+add_action('pre_get_posts', function ($query) {
+	if (is_admin() || !$query->is_main_query()) {
+		return;
+	}
+	if (empty($_GET['preview']) && empty($_GET['preview_id']) && empty($_GET['preview_nonce'])) {
+		return;
+	}
+	if (!is_user_logged_in() || !current_user_can('edit_posts')) {
+		return;
+	}
+	$query->set('post_status', ['publish', 'draft', 'pending', 'private', 'future', 'auto-draft']);
+});
+
+// プレビュー時は canonical redirect を無効化する。
+// /news/{日本語スラッグ}/ への正規化で multibyte slug のエンコード差により 404 になるのを防ぐ。
+add_filter('redirect_canonical', function ($redirect_url, $requested_url) {
+	if (!empty($_GET['preview']) || !empty($_GET['preview_id']) || !empty($_GET['preview_nonce'])) {
+		return false;
+	}
+	return $redirect_url;
+}, 10, 2);
+
+// プレビューリクエストでは name 解決を諦め、preview_id（または p）を使って強制的に ?p=ID 形式に書き換える
+// これでカスタムリライト /news/{slug}/ が失敗しても投稿IDで直接ヒットさせられる
+add_filter('request', function ($query_vars) {
+	if (empty($_GET['preview']) && empty($_GET['preview_id']) && empty($_GET['preview_nonce'])) {
+		return $query_vars;
+	}
+
+	$preview_id = 0;
+	if (!empty($_GET['preview_id'])) {
+		$preview_id = (int) $_GET['preview_id'];
+	} elseif (!empty($_GET['p'])) {
+		$preview_id = (int) $_GET['p'];
+	}
+
+	if ($preview_id <= 0) {
+		return $query_vars;
+	}
+
+	$post = get_post($preview_id);
+	if (!$post) {
+		return $query_vars;
+	}
+
+	unset($query_vars['name']);
+	$query_vars['p'] = $preview_id;
+	$query_vars['post_type'] = $post->post_type;
+
+	return $query_vars;
+});
 
 
 // --------------------------------------------------------
@@ -119,7 +303,8 @@ function render_company_info_box($post)
 	$fields = [
 		'company_name'   => ['label' => '会社名', 'type' => 'textarea'],
 		'company_address'   => ['label' => '所在地', 'type' => 'textarea'],
-		'company_contact'   => ['label' => '問い合わせ（電話/メール/URLなど）', 'type' => 'textarea'],
+		'company_phone'   => ['label' => '電話番号', 'type' => 'text'],
+		'company_contact'   => ['label' => 'メールアドレス', 'type' => 'textarea'],
 		'company_website'   => ['label' => 'ホームページURL', 'type' => 'url'],
 		'company_remarks'   => ['label' => '備考', 'type' => 'textarea'],
 	];
@@ -154,6 +339,7 @@ add_action('save_post_companies', function ($post_id) {
 	$keys = [
 		'company_name',
 		'company_address',
+		'company_phone',
 		'company_contact',
 		'company_website',
 		'company_remarks',
@@ -163,7 +349,13 @@ add_action('save_post_companies', function ($post_id) {
 		if (!isset($_POST[$key])) continue;
 		$val = $_POST[$key];
 
-		$val = ($key === 'company_website') ? esc_url_raw($val) : sanitize_textarea_field($val);
+		if ($key === 'company_website') {
+			$val = esc_url_raw($val);
+		} elseif ($key === 'company_phone') {
+			$val = sanitize_text_field($val);
+		} else {
+			$val = sanitize_textarea_field($val);
+		}
 		update_post_meta($post_id, $key, $val);
 	}
 });
@@ -224,7 +416,8 @@ function render_property_company_selector($post)
 		$preview = [
 			'会社名' => get_post_meta($selected, 'company_name', true),
 			'所在地' => get_post_meta($selected, 'company_address', true),
-			'問い合わせ' => get_post_meta($selected, 'company_contact', true),
+			'電話番号' => get_post_meta($selected, 'company_phone', true),
+			'メールアドレス' => get_post_meta($selected, 'company_contact', true),
 			'ホームページ' => get_post_meta($selected, 'company_website', true),
 			'備考' => get_post_meta($selected, 'company_remarks', true),
 		];
@@ -1637,6 +1830,42 @@ add_action('rest_api_init', function () {
 	]);
 });
 
+// 「箇条書き」ブロック（core/list のバリエーション）をブロック一覧に追加
+add_action('enqueue_block_editor_assets', function () {
+	$path = get_template_directory() . '/js/block-kajogaki.js';
+	if (!is_readable($path)) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'apoa-block-kajogaki',
+		get_template_directory_uri() . '/js/block-kajogaki.js',
+		['wp-blocks', 'wp-dom-ready'],
+		(string) filemtime($path),
+		true
+	);
+});
+
+// 投稿編集画面: 子タームを持つ親ターム（地域・路線・買う・売る等）をグレー＆選択不可に
+add_action('admin_enqueue_scripts', function ($hook) {
+	if ($hook !== 'post.php' && $hook !== 'post-new.php') {
+		return;
+	}
+
+	$path = get_template_directory() . '/js/admin-parent-terms-lock.js';
+	if (!is_readable($path)) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'apoa-parent-terms-lock',
+		get_template_directory_uri() . '/js/admin-parent-terms-lock.js',
+		[],
+		(string) filemtime($path),
+		true
+	);
+});
+
 add_action('enqueue_block_editor_assets', function () {
 	if (!apoa_property_conditions_tax_lock_enabled() || !post_type_exists('property')) {
 		return;
@@ -1732,4 +1961,165 @@ function get_webp_image($filename, $alt = '', $attrs = [])
 function the_webp_image($filename, $alt = '', $attrs = [])
 {
 	echo get_webp_image($filename, $alt, $attrs);
+}
+
+/**
+ * 投稿の閲覧数（PV）を post meta `post_views_count` に記録する。
+ * single.php 等のテンプレート表示時に track_post_views() 経由で呼ばれる。
+ */
+function set_post_views($post_id)
+{
+	$count_key = 'post_views_count';
+	$count = (int) get_post_meta($post_id, $count_key, true);
+	update_post_meta($post_id, $count_key, $count + 1);
+}
+
+/**
+ * 単一投稿ページ表示時に閲覧数を +1。
+ * - ログインユーザー（管理者/編集者）はカウントしない
+ * - プレビューはカウントしない
+ */
+function track_post_views()
+{
+	if (!is_singular('post')) return;
+	if (is_preview()) return;
+	if (is_user_logged_in()) return;
+
+	$post_id = get_the_ID();
+	if (!$post_id) return;
+
+	set_post_views($post_id);
+}
+add_action('wp_head', 'track_post_views');
+
+/**
+ * 物件（property）編集画面にACF「area-price」の単位注意喚起メタボックスを表示
+ */
+add_action('add_meta_boxes', function () {
+	add_meta_box(
+		'area-price-unit-notice',
+		'販売価格（area-price）入力ルール',
+		function () {
+			echo '<p style="margin:0 0 8px;color:#d63638;font-weight:bold;font-size:14px;">';
+			echo '⚠ 単位は「<strong>万円</strong>」で入力してください';
+			echo '</p>';
+			echo '<ul style="margin:0;padding-left:1.2em;font-size:13px;line-height:1.7;">';
+			echo '<li>3,000万円 → <code>3000</code></li>';
+			echo '<li>1億2,000万円 → <code>12000</code></li>';
+			echo '<li>カンマ・「万円」などの文字は入れない</li>';
+			echo '</ul>';
+		},
+		'property',
+		'side',
+		'high'
+	);
+});
+
+/**
+ * land-area タクソノミーの親（ルート）タームを管理画面のチェックリストで選択不可にする。
+ * Walker でサーバー側に disabled 属性を埋め込み、JS でもクリックを遮断する二重ガード。
+ */
+if (is_admin()) {
+	add_action('admin_init', function () {
+		if (!class_exists('Walker_Category_Checklist')) {
+			require_once ABSPATH . 'wp-admin/includes/class-walker-category-checklist.php';
+		}
+
+		if (!class_exists('WP_Apoa_Land_Area_Walker_Checklist')) {
+			class WP_Apoa_Land_Area_Walker_Checklist extends Walker_Category_Checklist
+			{
+				public function start_el(&$output, $category, $depth = 0, $args = array(), $current_object_id = 0)
+				{
+					$buffer = '';
+					parent::start_el($buffer, $category, $depth, $args, $current_object_id);
+
+					if ((int) $category->parent === 0) {
+						$taxonomy = isset($args['taxonomy']) ? $args['taxonomy'] : 'land-area';
+						$term_id  = (int) $category->term_id;
+						$id_attr  = 'id="in-' . $taxonomy . '-' . $term_id . '"';
+						$buffer   = str_replace(
+							$id_attr,
+							$id_attr . ' disabled="disabled"',
+							$buffer
+						);
+						$buffer = str_replace(
+							'<label class="selectit">',
+							'<label class="selectit is-disabled-term">',
+							$buffer
+						);
+					}
+
+					$output .= $buffer;
+				}
+			}
+		}
+	});
+
+	add_filter('wp_terms_checklist_args', function ($args, $post_id) {
+		if (isset($args['taxonomy']) && $args['taxonomy'] === 'land-area' && class_exists('WP_Apoa_Land_Area_Walker_Checklist')) {
+			$args['walker'] = new WP_Apoa_Land_Area_Walker_Checklist();
+		}
+		return $args;
+	}, 10, 2);
+
+	add_action('admin_head', function () {
+		$screen = get_current_screen();
+		if (!$screen || !in_array($screen->base, ['post', 'edit'], true)) {
+			return;
+		}
+		echo '<style>
+			.selectit.is-disabled-term { opacity: .5; cursor: not-allowed; pointer-events: none; }
+			.selectit.is-disabled-term input { pointer-events: none; }
+		</style>';
+	});
+
+	add_action('admin_footer-post.php', 'wp_apoa_lock_land_area_parents_js');
+	add_action('admin_footer-post-new.php', 'wp_apoa_lock_land_area_parents_js');
+}
+
+function wp_apoa_lock_land_area_parents_js()
+{
+	$top_terms = get_terms([
+		'taxonomy'   => 'land-area',
+		'parent'     => 0,
+		'hide_empty' => false,
+		'fields'     => 'ids',
+	]);
+
+	if (empty($top_terms) || is_wp_error($top_terms)) {
+		return;
+	}
+?>
+	<script>
+		(function() {
+			var ids = <?php echo wp_json_encode(array_map('intval', $top_terms)); ?>;
+
+			function lockParents() {
+				ids.forEach(function(id) {
+					['in-land-area-' + id, 'in-popular-land-area-' + id].forEach(function(elId) {
+						var el = document.getElementById(elId);
+						if (!el) return;
+						el.disabled = true;
+						el.checked = false;
+						var label = el.closest('label');
+						if (label) label.classList.add('is-disabled-term');
+					});
+				});
+			}
+
+			lockParents();
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', lockParents);
+			}
+
+			document.addEventListener('click', function(e) {
+				var label = e.target.closest('label.is-disabled-term');
+				if (label) {
+					e.preventDefault();
+					e.stopPropagation();
+				}
+			}, true);
+		})();
+	</script>
+<?php
 }

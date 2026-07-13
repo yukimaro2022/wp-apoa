@@ -394,6 +394,9 @@
   text-decoration: none;
   letter-spacing: rem(1);
 
+  img{
+    width:rem(116);
+  }
   // MIESMAのAを赤い家アイコンにする（必要に応じて調整）
   // ここではテキストのみで実装
 }
@@ -564,6 +567,7 @@
 
 .p-header__contactArea {
   display: flex;
+  margin-left: auto;
 }
 
 .p-header__contactList {

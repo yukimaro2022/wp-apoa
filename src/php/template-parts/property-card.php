@@ -129,7 +129,7 @@ if (!$has_pickup_property) {
                                 if (!$image_url) continue;
                             ?>
                                 <div class="swiper-slide">
-                                    <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
+                                    <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" width="800" height="600" loading="lazy" decoding="async">
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -137,7 +137,7 @@ if (!$has_pickup_property) {
                 <?php else : ?>
                     <div class="p-propertyCard__main">
                         <div class="p-propertyCard__placeholder">
-                            <img src="<?php echo get_template_directory_uri(); ?>/img/no-image.png" alt="画像なし" loading="lazy" decoding="async">
+                            <?php the_webp_image('no-image.png', '画像なし', ['width' => 800, 'height' => 600, 'loading' => 'lazy', 'decoding' => 'async']); ?>
                         </div>
                     </div>
                 <?php endif; ?>
@@ -191,7 +191,7 @@ if (!$has_pickup_property) {
                                 if (!$thumb_url) continue;
                             ?>
                                 <div class="swiper-slide">
-                                    <img src="<?php echo esc_url($thumb_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
+                                    <img src="<?php echo esc_url($thumb_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" width="400" height="300" loading="lazy" decoding="async">
                                 </div>
                             <?php endforeach; ?>
                         </div>

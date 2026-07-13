@@ -996,7 +996,7 @@
                                                 <?php if ($type_name) : ?>
                                                     <p class="p-property__tag"><?php echo esc_html($type_name); ?></p>
                                                 <?php endif; ?>
-                                                <p class="p-property__text"><?php echo esc_html(get_the_title()); ?></p>
+                                                <p class="p-property__text"><?php echo esc_html(mb_strlen(get_the_title()) > 50 ? mb_substr(get_the_title(), 0, 50) . '...' : get_the_title()); ?></p>
                                             </div>
                                             <?php if ($price !== '') : ?>
                                                 <p class="p-property__price"><?php echo esc_html(number_format((int) $price)); ?><span>万円</span></p>

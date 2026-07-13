@@ -33,7 +33,8 @@
   font-size: rem(24) !important;
 
   @include mq("md") {
-    padding-left: rem(40);
+    font-size: rem(20) !important;
+    padding-left: rem(32);
 
     span {
       display: none;
@@ -44,8 +45,8 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: rem(35);
-      height: rem(35);
+      width: rem(26);
+      height: rem(26);
       background-image: url(../img/icon/sns-icon2.png);
       background-size: cover;
       background-position: center;

@@ -67,7 +67,7 @@ const compileSass = (done) => {
         }))
         .pipe(sassGlob())
         .pipe(sass.sync({
-            outputStyle: "expanded",
+            outputStyle: isDevelopment ? "expanded" : "compressed",
             includePaths: ['src/scss'],
 
         }))

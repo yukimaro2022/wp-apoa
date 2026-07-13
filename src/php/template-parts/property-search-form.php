@@ -196,6 +196,7 @@
 
                                         // 指定された親タームのスラッグ
                                         $region_parent_slugs = array(
+                                            'hokusei' => '北勢地域',
                                             'tyuusei' => '中勢地域',
                                             'iga' => '伊賀地域',
                                             'nannsei' => '南勢地域',
